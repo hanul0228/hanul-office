@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10141c">
+<title>한울 비서실 · Hanul AI Office</title>
+<meta name="description" content="피클·키링·부이의 작업 현황과 지시 게시판을 한 화면에서 보는 비서실 대시보드">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="비서실">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero__bar">
+      <a class="brand" href="./">
+        <span class="brand__mark" aria-hidden="true">🐣</span>
+        <span class="brand__text">한울 비서실</span>
+      </a>
+      <div class="hero__right">
+        <span class="clock" id="clock">--:--</span>
+        <button class="icon-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
+          <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero__body">
+      <p class="hero__date" id="heroDate">오늘</p>
+      <h1 class="hero__title">오늘의 비서실</h1>
+      <p class="hero__sub" id="heroSub">현황을 불러오는 중…</p>
+    </div>
+
+    <div class="stats" id="stats" aria-label="요약">
+      <div class="stat skeleton"></div>
+      <div class="stat skeleton"></div>
+      <div class="stat skeleton"></div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="section" id="teamSection">
+      <div class="section__head">
+        <h2 class="section__title">비서실 3인방</h2>
+        <p class="section__hint">각자 맡은 분야만 봐요</p>
+      </div>
+      <div class="team" id="team">
+        <div class="member skeleton-card"></div>
+        <div class="member skeleton-card"></div>
+        <div class="member skeleton-card"></div>
+      </div>
+    </section>
+
+    <section class="section" id="projectSection">
+      <div class="section__head">
+        <h2 class="section__title">프로젝트 현황판</h2>
+        <p class="section__hint" id="updatedAt"></p>
+      </div>
+      <div class="board" id="projects">
+        <div class="card skeleton-card"></div>
+        <div class="card skeleton-card"></div>
+      </div>
+    </section>
+
+    <section class="section" id="orderSection">
+      <div class="section__head">
+        <h2 class="section__title">웹 지시 게시판</h2>
+        <p class="section__hint">GitHub 이슈로 남겨요</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="지시 상태">
+        <button class="tab is-active" id="tabOpen" role="tab" aria-selected="true" type="button" data-state="open">
+          진행 중 <span class="tab__count" id="countOpen">0</span>
+        </button>
+        <button class="tab" id="tabClosed" role="tab" aria-selected="false" type="button" data-state="closed">
+          완료 <span class="tab__count" id="countClosed">0</span>
+        </button>
+      </div>
+
+      <div class="orders" id="orders">
+        <div class="order skeleton-row"></div>
+        <div class="order skeleton-row"></div>
+      </div>
+      <p class="empty" id="ordersEmpty" hidden></p>
+
+      <a class="btn btn--primary" id="newIssueBtn"
+         href="https://github.com/hanul0228/hanul-office/issues/new"
+         target="_blank" rel="noopener noreferrer">
+        ✏️ 새 지시 남기기
+      </a>
+      <p class="fineprint">버튼을 누르면 GitHub 이슈 작성 화면이 열려요. 제목과 내용만 적고 <b>Submit new issue</b>를 누르면 여기 게시판에 바로 떠요.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__links">
+      <a href="https://github.com/hanul0228/hanul-office" target="_blank" rel="noopener noreferrer">저장소</a>
+      <a href="https://github.com/hanul0228/hanul-office/issues" target="_blank" rel="noopener noreferrer">전체 지시</a>
+      <a href="https://github.com/hanul0228/hanul-office/issues/new" target="_blank" rel="noopener noreferrer">새 지시</a>
+    </div>
+    <p class="footer__note">개인정보 없이 상태만 보여 주는 공개 페이지예요. 금액·연락처·주소는 여기에 올리지 않아요.</p>
+    <p class="footer__note footer__note--dim">아이폰 사파리에서 <b>공유 → 홈 화면에 추가</b> 하면 앱처럼 열려요.</p>
+  </footer>
+
+</div>
+
+<noscript>
+  <div class="app"><p class="noscript">이 페이지는 자바스크립트로 현황을 불러와요. 브라우저 설정에서 스크립트를 켜 주세요.</p></div>
+</noscript>
+
+<script src="app.js"></script>
+</body>
+</html>

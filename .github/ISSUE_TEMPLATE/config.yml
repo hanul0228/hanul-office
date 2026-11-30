@@ -1,0 +1,6 @@
+# "새 지시" 양식만 쓰고 있어요
+# 이슈 템플릿을 고르는 대신, 아래 링크로 바로 전체 지시 목록을 볼 수 있어요.
+contact_links:
+  - name: 🗂 전체 지시 목록 보기
+    url: https://github.com/hanul0228/hanul-office/issues
+    about: 이미 남긴 지시와 완료된 지시를 한 번에 봐요.
