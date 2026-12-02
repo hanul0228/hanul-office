@@ -22,7 +22,7 @@
   "team": [
     {
       "id": "pickle",
-      "avatar": "assets/pickle-jar.png",
+      "avatar": "assets/pickle-jar.png?v=2",
       "emoji": "🐣",
       "name": "피클",
       "alias": "담녹색계란말이",
