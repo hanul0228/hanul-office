@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T12:40:01Z",
+  "updated": "2026-12-02T12:47:24Z",
   "greeting": "피클·키링·부이가 맡은 일을 한 화면에 모았어요.",
   "stats": [
     {
@@ -38,7 +38,7 @@
       "duty": "릴스 9:16 변환 · 업로드 · 비서실 운영",
       "state": "active",
       "status": "10화 〈와인〉까지 9:16 변환·드라이브 업로드 완료, 지시 게시판 15분마다 확인 중",
-      "avatar": "assets/keyring-avatar.png"
+      "avatar": "assets/keyring-avatar.png?v=2"
     },
     {
       "id": "vooy",
