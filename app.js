@@ -115,7 +115,11 @@
             '<span class="member__pill" data-state="' + esc(m.state || "") + '">' +
               (m.state === "active" ? "작업 중" : m.state === "done" ? "마침" : "대기") +
             "</span>" +
-            '<div class="member__face" aria-hidden="true">' + esc(m.emoji || "🙂") + "</div>" +
+            '<div class="member__face" aria-hidden="true">' +
+              (m.avatar
+                ? '<img class="member__avatar" src="' + esc(m.avatar) + '" alt="" />'
+                : esc(m.emoji || "🙂")) +
+            "</div>" +
             '<div class="member__body">' +
               '<h3 class="member__name">' + esc(m.name) +
                 '<span class="member__alias">' + esc(m.alias || "") + "</span></h3>" +

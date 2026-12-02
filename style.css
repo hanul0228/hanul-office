@@ -231,6 +231,15 @@ a { color: inherit; text-decoration: none; }
   font-size: 22px;
   background: rgba(246, 238, 218, 0.06);
   border: 1px solid var(--line-strong);
+  overflow: hidden;
+}
+
+.member__face .member__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
 }
 
 .member__name {
