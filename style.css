@@ -242,6 +242,12 @@ a { color: inherit; text-decoration: none; }
   display: block;
 }
 
+/* 피클 앱 스플래시의 유리병: 은색 뚜껑·바닥이 잘리지 않게 병 전체를 담아요. */
+.member__face .member__avatar[src$="pickle-jar.png"] {
+  object-fit: contain;
+  padding: 2px;
+}
+
 .member__name {
   margin: 0;
   font-size: 15.5px;
