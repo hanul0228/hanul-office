@@ -30,6 +30,9 @@ icon.svg, apple-touch-icon.png, icon-512.png
 ## 현황 고치기
 
 `data/status.json`의 `updated` 시각과 `team`, `projects` 항목을 고친 뒤 커밋하면 됩니다.
+
+> **⚠️ 고치기 전에 항상 최신 파일을 먼저 받으세요.** 예전에 받아 둔 사본을 통째로 올리면 그 사이 다른 사람이 반영한 수정이 사라집니다. `git pull`(또는 파일을 새로 열기) → 내 항목만 수정 → 커밋 직전 다시 `git pull --rebase` 순서로 해 주세요.
+
 `items` 안에서는 `<b>…</b>`만 강조로 표시됩니다.
 
 ```json
