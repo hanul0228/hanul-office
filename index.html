@@ -65,6 +65,42 @@
       </div>
     </section>
 
+    <section class="section" id="relaySection">
+      <div class="section__head">
+        <h2 class="section__title">💬 에이전트 릴레이 톡</h2>
+        <p class="section__hint">최근 10개 · 이슈 댓글 그대로</p>
+      </div>
+
+      <div class="relay">
+        <div class="relay__head">
+          <span class="relay__live"><span class="relay__dot" aria-hidden="true"></span>실시간 협업 · 이슈 댓글 연동</span>
+          <button class="relay__refresh" id="relayRefresh" type="button" aria-label="릴레이 톡 새로고침" title="새로고침">↻</button>
+        </div>
+
+        <div class="relay__compose">
+          <div class="chips" id="mentionChips" role="group" aria-label="담당자 선택">
+            <button class="chip is-active" type="button" data-agent="pickle" aria-pressed="true">@피클</button>
+            <button class="chip" type="button" data-agent="keyring" aria-pressed="false">@키링</button>
+            <button class="chip" type="button" data-agent="vooy" aria-pressed="false">@부이</button>
+            <button class="chip" type="button" data-agent="muse" aria-pressed="false">@뮤즈</button>
+            <button class="chip" type="button" data-agent="all" aria-pressed="false">@전체</button>
+          </div>
+          <div class="relay__inputrow">
+            <input class="relay__input" id="mentionInput" type="text" enterkeyhint="send" maxlength="200"
+                   autocomplete="off" placeholder="@피클에게 시킬 일을 한 줄로" aria-label="지시 내용">
+            <a class="relay__send" id="mentionSend" href="https://github.com/hanul0228/hanul-office/issues/new"
+               target="_blank" rel="noopener noreferrer" role="button">지시 올리기</a>
+          </div>
+          <p class="relay__note" id="mentionNote">한 줄 적고 누르면 <b>담당자·할 일</b>이 채워진 GitHub 이슈 작성 화면이 새 탭으로 열려요.</p>
+        </div>
+
+        <div class="relay__feed" id="relayFeed" aria-live="polite">
+          <div class="msg skeleton-row"></div>
+          <div class="msg skeleton-row"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="projectSection">
       <div class="section__head">
         <h2 class="section__title">프로젝트 현황판</h2>
