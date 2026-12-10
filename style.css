@@ -573,6 +573,322 @@ a { color: inherit; text-decoration: none; }
 
 .fineprint b { color: var(--cream-dim); font-weight: 600; }
 
+/* ---------- 에이전트 릴레이 톡 ---------- */
+
+.relay {
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #141b25 0%, #121821 100%);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.relay__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(246, 238, 218, 0.03);
+}
+
+.relay__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--mint);
+  min-width: 0;
+}
+
+.relay__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint-deep);
+  box-shadow: 0 0 0 4px rgba(183, 217, 138, 0.16);
+  animation: relayPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes relayPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.78); }
+}
+
+.relay__refresh {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: rgba(246, 238, 218, 0.04);
+  color: var(--cream-dim);
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.5s ease, background 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.relay__refresh:hover { background: var(--surface-2); border-color: var(--line-strong); }
+
+.relay__compose {
+  padding: 12px 14px 11px;
+  border-bottom: 1px solid var(--line);
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 1px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: none;
+  appearance: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(246, 238, 218, 0.04);
+  color: var(--cream-dim);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip:hover { border-color: rgba(183, 217, 138, 0.4); }
+
+.chip.is-active {
+  background: var(--mint);
+  border-color: transparent;
+  color: #17220f;
+}
+
+.relay__inputrow {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.relay__input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--cream);
+  background: rgba(9, 12, 17, 0.55);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.relay__input::placeholder { color: #6f7889; }
+
+.relay__input:focus {
+  outline: none;
+  border-color: rgba(183, 217, 138, 0.5);
+  box-shadow: 0 0 0 3px rgba(183, 217, 138, 0.12);
+}
+
+.relay__send {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 0;
+  background: linear-gradient(170deg, #f8f1e0, #e2d5b6);
+  color: #1a212b;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.relay__send:active { transform: scale(0.98); }
+
+.relay__note {
+  margin: 8px 2px 0;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.relay__note b { color: var(--cream-dim); font-weight: 600; }
+.relay__note.is-warn { color: #e0b768; }
+
+.relay__feed {
+  max-height: 440px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.relay__feed::-webkit-scrollbar { width: 6px; }
+.relay__feed::-webkit-scrollbar-thumb { background: rgba(246, 238, 218, 0.16); border-radius: 99px; }
+.relay__feed::-webkit-scrollbar-track { background: transparent; }
+
+.relay__warn {
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px dashed rgba(224, 183, 104, 0.35);
+  background: rgba(224, 183, 104, 0.07);
+  font-size: 11px;
+  color: #e0b768;
+}
+
+.msg {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 9px;
+  align-items: start;
+}
+
+.msg__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 1;
+  background: rgba(246, 238, 218, 0.06);
+  border: 1px solid var(--line-strong);
+}
+
+.msg__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+
+.msg__avatar img[src*="pickle-jar.png"] { object-fit: contain; padding: 2px; }
+
+.msg__avatar--mono {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--cream-dim);
+  background: rgba(246, 238, 218, 0.1);
+}
+
+.msg__body { min-width: 0; }
+
+.msg__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.msg__name { font-size: 12px; font-weight: 700; color: var(--cream-dim); }
+
+.msg__num { color: var(--muted); font-variant-numeric: tabular-nums; }
+.msg__num:hover { color: var(--mint); }
+
+.msg__cat {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: rgb(201, 192, 171);
+}
+
+.bubble {
+  position: relative;
+  max-width: 100%;
+  padding: 10px 12px;
+  border-radius: 3px 15px 15px 15px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.bubble__text {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: var(--cream-dim);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.bubble__text .hl { color: var(--mint); font-weight: 700; }
+
+.bubble__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(183, 217, 138, 0.42);
+  background: rgba(183, 217, 138, 0.09);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.bubble__action:active { transform: scale(0.99); }
+
+/* 한울 님이 남긴 지시는 오른쪽 민트 말풍선 */
+
+.msg--me { grid-template-columns: minmax(0, 1fr) 32px; }
+.msg--me .msg__body { justify-self: end; min-width: 0; }
+.msg--me .msg__meta { justify-content: flex-end; }
+.msg--me .msg__name { color: var(--cream); }
+
+.msg--me .bubble {
+  background: linear-gradient(168deg, #c3e29b 0%, #96c46a 100%);
+  border-color: transparent;
+  border-radius: 15px 3px 15px 15px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.msg--me .bubble__text { color: #16210e; font-weight: 600; }
+
+.msg--me .bubble__text .hl {
+  color: #0e2606;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.42);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+.msg--me .bubble__action {
+  border-color: rgba(20, 40, 10, 0.28);
+  background: rgba(255, 255, 255, 0.34);
+  color: #1c3311;
+}
+
 /* ---------- 푸터 ---------- */
 
 .footer {
@@ -719,6 +1035,17 @@ a { color: inherit; text-decoration: none; }
     gap: 2px 7px;
     overflow-wrap: anywhere;
   }
+
+  .relay__head { padding: 9px 12px; }
+  .relay__live { font-size: 10.5px; gap: 6px; }
+  .relay__compose { padding: 11px 12px 10px; }
+  .relay__feed { padding: 12px; gap: 11px; max-height: 440px; }
+  .relay__input { font-size: 13px; padding: 9px 11px; }
+  .relay__send { padding: 9px 11px; font-size: 12px; }
+  .bubble__text { font-size: 12.4px; }
+  .msg { grid-template-columns: 30px minmax(0, 1fr); gap: 8px; }
+  .msg__avatar { width: 30px; height: 30px; border-radius: 10px; font-size: 15px; }
+  .msg--me { grid-template-columns: minmax(0, 1fr) 30px; }
 }
 
 /* 아주 좁은 화면(320px대)에서는 한 단계 더 조인다 */
@@ -731,6 +1058,8 @@ a { color: inherit; text-decoration: none; }
   .board .card__items li { font-size: 10.5px; padding-left: 10px; }
   .board .card__meta { font-size: 9px; }
   .board .badge { font-size: 9px; }
+  .relay__send { padding: 9px 9px; font-size: 11.5px; }
+  .bubble__text { font-size: 12px; }
 }
 
 /* ---------- 넓은 화면 ---------- */
