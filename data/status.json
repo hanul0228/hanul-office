@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T01:54:21Z",
+  "updated": "2026-12-10T02:07:03Z",
   "greeting": "피클·키링·부이·뮤즈가 맡은 일을 한 화면에 모았어요.",
   "stats": [
     {
@@ -52,6 +52,7 @@
     },
     {
       "id": "muse",
+      "avatar": "assets/muse-avatar.svg",
       "emoji": "✨",
       "name": "뮤즈",
       "alias": "Meta Muse",

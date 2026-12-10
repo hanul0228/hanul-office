@@ -228,7 +228,7 @@
     },
     muse: {
       name: "뮤즈", alias: "Meta Muse", emoji: "✨",
-      avatar: "",
+      avatar: "assets/muse-avatar.svg",
       duty: "코드 모션그래픽 · 효과음·BGM"
     },
     office: { name: "비서실", alias: "", emoji: "🗂", avatar: "", duty: "" },
