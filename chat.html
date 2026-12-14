@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#abc1d1">
+<title>한울 비서실 단톡방 · 카톡형 소통 공간</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #abc1d1;
+    --bg-header: rgba(171, 193, 209, 0.94);
+    --yellow: #fee500;
+    --yellow-press: #f5dc00;
+    --white: #ffffff;
+    --text: #191919;
+    --muted: #556677;
+    --border: rgba(0, 0, 0, 0.08);
+    --badge-bg: rgba(0, 0, 0, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+  .chat-app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--bg);
+    box-shadow: 0 0 28px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Header */
+  .chat-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg-header);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px 8px;
+    gap: 10px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .back-btn {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .room-title {
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .room-count {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill-btn {
+    border: none;
+    background: rgba(255,255,255,0.45);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pill-btn.active {
+    background: #191919;
+    color: #fee500;
+  }
+  .dot-live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2ecc71;
+    display: inline-block;
+  }
+
+  /* Filter tabs */
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    padding: 4px 14px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    border: none;
+    background: rgba(255,255,255,0.45);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: #191919;
+    color: #fff;
+  }
+
+  /* Feed */
+  .chat-feed {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .date-divider {
+    align-self: center;
+    background: var(--badge-bg);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin: 6px 0 2px;
+  }
+  .msg-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 100%;
+  }
+  .msg-row.me {
+    flex-direction: row-reverse;
+  }
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    background: #fff;
+  }
+  .avatar.pickle { background: #e8f8ec; }
+  .avatar.keyring { background: #eef2ff; }
+  .avatar.vooy { background: #fff4e5; }
+  .avatar.muse { background: #f5ecff; }
+  .avatar.office { background: #e6eef5; }
+
+  .msg-col {
+    display: flex;
+    flex-direction: column;
+    max-width: calc(100% - 56px);
+    gap: 4px;
+  }
+  .msg-row.me .msg-col {
+    align-items: flex-end;
+    max-width: 82%;
+  }
+  .sender-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-left: 2px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .role-tag {
+    font-size: 10px;
+    font-weight: 500;
+    color: #556677;
+    background: rgba(255,255,255,0.5);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .bubble-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .msg-row.me .bubble-wrap {
+    flex-direction: row-reverse;
+  }
+  .bubble {
+    background: var(--white);
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 14px;
+    border-top-left-radius: 3px;
+    font-size: 14px;
+    line-height: 1.48;
+    word-break: break-word;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.06);
+    position: relative;
+  }
+  .msg-row.me .bubble {
+    background: var(--yellow);
+    border-top-left-radius: 14px;
+    border-top-right-radius: 3px;
+  }
+  .bubble a {
+    color: #0b57d0;
+    text-decoration: underline;
+    word-break: break-all;
+  }
+  .bubble code {
+    background: rgba(0,0,0,0.06);
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .issue-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #3a4f66;
+    background: #eef3f7;
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    text-decoration: none !important;
+  }
+  .msg-row.me .issue-tag {
+    background: rgba(0,0,0,0.08);
+    color: #191919;
+  }
+  .msg-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .msg-row.me .msg-meta {
+    align-items: flex-end;
+  }
+  .msg-time {
+    font-size: 10.5px;
+    color: #4a5a6a;
+    white-space: nowrap;
+  }
+  .expand-btn {
+    margin-top: 6px;
+    border: none;
+    background: rgba(0,0,0,0.06);
+    color: #333;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  /* Composer */
+  .composer {
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+    padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .composer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .composer-top::-webkit-scrollbar { display: none; }
+  .mentions {
+    display: flex;
+    gap: 5px;
+  }
+  .mention-btn {
+    border: 1px solid #e1e4e8;
+    background: #f6f8fa;
+    color: #333;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mention-btn.active {
+    background: #fee500;
+    border-color: #e6cf00;
+    color: #191919;
+  }
+  .target-select {
+    font-size: 11.5px;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    padding: 4px 6px;
+    background: #fff;
+    color: #191919;
+    font-weight: 600;
+  }
+  .composer-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .chat-input {
+    flex: 1;
+    border: 1px solid #d8dee4;
+    border-radius: 18px;
+    padding: 9px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    resize: none;
+    max-height: 110px;
+    line-height: 1.4;
+    outline: none;
+    background: #f8f9fa;
+  }
+  .chat-input:focus {
+    background: #fff;
+    border-color: #99aabb;
+  }
+  .send-btn {
+    border: none;
+    background: var(--yellow);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 9px 16px;
+    border-radius: 18px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .send-btn:active { background: var(--yellow-press); }
+  .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .status-banner {
+    text-align: center;
+    font-size: 12px;
+    color: #3a4f66;
+    padding: 6px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 8px;
+  }
+
+  /* Token modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  }
+  .modal h3 { font-size: 16px; margin-bottom: 8px; }
+  .modal p { font-size: 12.5px; color: #555; line-height: 1.5; margin-bottom: 12px; }
+  .modal input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .modal-actions button {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-cancel { background: #eee; color: #333; }
+  .btn-save { background: var(--yellow); color: #191919; }
+</style>
+</head>
+<body>
+<div class="chat-app">
+  <header class="chat-header">
+    <div class="header-top">
+      <div class="header-left">
+        <a class="back-btn" href="./">← 현황판</a>
+        <div class="room-title">한울 비서실 단톡방 <span class="room-count">5</span></div>
+      </div>
+      <div class="header-actions">
+        <button class="pill-btn active" id="liveToggle" type="button" title="15초 자동 새로고침">
+          <span class="dot-live"></span> <span id="liveLabel">실시간 ON</span>
+        </button>
+        <button class="pill-btn" id="tokenBtn" type="button" title="직접 전송 토큰 설정">⚙️</button>
+        <button class="pill-btn" id="refreshBtn" type="button">↻</button>
+      </div>
+    </div>
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-chip active" data-issue="all">전체 대화</button>
+      <button class="filter-chip" data-issue="29">#29 실시간방</button>
+      <button class="filter-chip" data-issue="26">#26 맛의 기원</button>
+      <button class="filter-chip" data-issue="27">#27 검로드</button>
+      <button class="filter-chip" data-issue="28">#28 현황판</button>
+      <button class="filter-chip" data-issue="23">#23 만다라</button>
+    </div>
+  </header>
+
+  <main class="chat-feed" id="chatFeed">
+    <div class="status-banner">대화 내역을 불러오는 중…</div>
+  </main>
+
+  <footer class="composer">
+    <div class="composer-top">
+      <div class="mentions" id="mentions">
+        <button class="mention-btn active" data-who="all">@전체</button>
+        <button class="mention-btn" data-who="pickle">🐣피클</button>
+        <button class="mention-btn" data-who="keyring">📞키링</button>
+        <button class="mention-btn" data-who="vooy">💬부이</button>
+        <button class="mention-btn" data-who="muse">✨뮤즈</button>
+      </div>
+      <select class="target-select" id="targetIssue">
+        <option value="29">#29 실시간방</option>
+        <option value="26">#26 맛의기원</option>
+        <option value="new">+ 새 지시</option>
+      </select>
+    </div>
+    <div class="composer-row">
+      <textarea class="chat-input" id="chatInput" rows="1" placeholder="카톡처럼 바로 지시 보내기… (Shift+Enter 줄바꿈)"></textarea>
+      <button class="send-btn" id="sendBtn" type="button">전송</button>
+    </div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="tokenModal">
+  <div class="modal">
+    <h3>⚡ 카톡방 바로 전송 설정</h3>
+    <p>브라우저 로컬(이 기기만)에 GitHub 토큰을 저장하면 깃허브 창 이동 없이 이 카톡방에서 바로 메시지가 전송됩니다. 비워두면 GitHub 작성 화면으로 연결됩니다.</p>
+    <input type="password" id="tokenInput" placeholder="github_pat_... 또는 ghp_...">
+    <div class="modal-actions">
+      <button class="btn-cancel" id="tokenCancel" type="button">닫기</button>
+      <button class="btn-save" id="tokenSave" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var REPO = "hanul0228/hanul-office";
+  var ISSUES_API = "https://api.github.com/repos/" + REPO + "/issues?state=all&per_page=15&sort=updated&direction=desc";
+  var COMMENTS_API = "https://api.github.com/repos/" + REPO + "/issues/comments?sort=created&direction=desc&per_page=40";
+
+  var AGENTS = {
+    pickle: { name: "피클", emoji: "🐣", role: "총괄" },
+    keyring: { name: "키링", emoji: "📞", role: "보정·에디터" },
+    vooy: { name: "부이", emoji: "💬", role: "이미지·급여" },
+    muse: { name: "뮤즈", emoji: "✨", role: "모션·최적화" },
+    hanul: { name: "한울", emoji: "👤", role: "대표" },
+    office: { name: "비서실", emoji: "🏢", role: "시스템" }
+  };
+
+  var state = {
+    issues: [],
+    comments: [],
+    filterIssue: "all",
+    mention: "all",
+    live: true,
+    timer: null,
+    expanded: {}
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function detectSender(text, authorLogin) {
+    var t = (text || "").trim();
+    if (/^(\[피클\]|##\s*🐣\s*피클|🐣\s*피클)/.test(t)) return "pickle";
+    if (/^(\[키링\]|[-—\s]*📞\s*키링|📞\s*키링)/.test(t)) return "keyring";
+    if (/^(\[부이\]|💬\s*부이)/.test(t)) return "vooy";
+    if (/^(\[뮤즈\]|✨\s*뮤즈)/.test(t)) return "muse";
+    if (/^\[한울\]/.test(t)) return "hanul";
+    if (authorLogin === "hanul0228") {
+      // Heuristic for Hanul's direct comments vs agent automated posts
+      if (t.indexOf("피클") === -1 && t.indexOf("부이") === -1 && t.indexOf("키링") === -1 && t.indexOf("뮤즈") === -1 && t.length < 250) {
+        return "hanul";
+      }
+      if (/기존에 존재하는|비서실|해줘|바꿔|만들어/.test(t) && !/^##/.test(t) && !/^\[/.test(t)) {
+        return "hanul";
+      }
+    }
+    return "office";
+  }
+
+  function formatTime(iso) {
+    var d = new Date(iso);
+    var h = d.getHours();
+    var m = String(d.getMinutes()).padStart(2, "0");
+    var ampm = h < 12 ? "오전" : "오후";
+    var hh = h % 12 || 12;
+    return ampm + " " + hh + ":" + m;
+  }
+
+  function formatDateLabel(iso) {
+    var d = new Date(iso);
+    var days = ["일", "월", "화", "수", "목", "금", "토"];
+    return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + days[d.getDay()] + "요일";
+  }
+
+  function renderMarkdownLite(raw) {
+    var text = esc(raw)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+      .replace(/\n/g, "<br>");
+    return text;
+  }
+
+  function buildMessages() {
+    var msgs = [];
+    var issueMap = {};
+    state.issues.forEach(function (iss) {
+      issueMap[iss.number] = iss;
+      msgs.push({
+        id: "iss-" + iss.number,
+        num: iss.number,
+        title: iss.title,
+        who: detectSender(iss.body || iss.title, iss.user && iss.user.login),
+        ts: iss.created_at,
+        text: "**[새 방/지시 #" + iss.number + "] " + iss.title + "**\n" + (iss.body || ""),
+        url: iss.html_url
+      });
+    });
+
+    state.comments.forEach(function (c) {
+      var m = (c.issue_url || "").match(/\/issues\/(\d+)$/);
+      var num = m ? Number(m[1]) : 0;
+      msgs.push({
+        id: "cmt-" + c.id,
+        num: num,
+        title: issueMap[num] ? issueMap[num].title : "",
+        who: detectSender(c.body, c.user && c.user.login),
+        ts: c.created_at,
+        text: c.body || "",
+        url: c.html_url
+      });
+    });
+
+    if (state.filterIssue !== "all") {
+      var target = Number(state.filterIssue);
+      msgs = msgs.filter(function (m) { return m.num === target; });
+    }
+
+    msgs.sort(function (a, b) { return new Date(a.ts) - new Date(b.ts); });
+    return msgs;
+  }
+
+  function renderFeed() {
+    var feed = $("chatFeed");
+    var wasAtBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 90;
+    var msgs = buildMessages();
+
+    if (!msgs.length) {
+      feed.innerHTML = '<div class="status-banner">표시할 대화가 없습니다.</div>';
+      return;
+    }
+
+    var html = [];
+    var lastDate = "";
+
+    msgs.forEach(function (m) {
+      var dateStr = formatDateLabel(m.ts);
+      if (dateStr !== lastDate) {
+        html.push('<div class="date-divider">' + esc(dateStr) + '</div>');
+        lastDate = dateStr;
+      }
+
+      var isMe = m.who === "hanul";
+      var agent = AGENTS[m.who] || AGENTS.office;
+      var raw = m.text.trim();
+      var isLong = raw.length > 260 && !state.expanded[m.id];
+      var display = isLong ? raw.slice(0, 240) + "…" : raw;
+
+      html.push(
+        '<div class="msg-row ' + (isMe ? "me" : "other") + '">' +
+          (isMe ? "" : '<div class="avatar ' + m.who + '">' + agent.emoji + '</div>') +
+          '<div class="msg-col">' +
+            (isMe ? "" : '<div class="sender-name">' + esc(agent.name) + ' <span class="role-tag">' + esc(agent.role) + '</span></div>') +
+            '<div class="bubble-wrap">' +
+              '<div class="bubble">' +
+                (m.num ? '<div><a class="issue-tag" href="' + esc(m.url) + '" target="_blank" rel="noopener">#' + m.num + '</a></div>' : "") +
+                '<div>' + renderMarkdownLite(display) + '</div>' +
+                (isLong ? '<button class="expand-btn" data-id="' + esc(m.id) + '">전체 보기</button>' : "") +
+              '</div>' +
+              '<div class="msg-meta"><span class="msg-time">' + formatTime(m.ts) + '</span></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    });
+
+    feed.innerHTML = html.join("");
+
+    feed.querySelectorAll(".expand-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.expanded[btn.getAttribute("data-id")] = true;
+        renderFeed();
+      });
+    });
+
+    if (wasAtBottom) {
+      feed.scrollTop = feed.scrollHeight;
+    }
+  }
+
+  function loadAll() {
+    var headers = { Accept: "application/vnd.github+json" };
+    var tok = localStorage.getItem("hanul_office_gh_token");
+    if (tok) headers.Authorization = "Bearer " + tok;
+
+    Promise.all([
+      fetch(ISSUES_API, { headers: headers }).then(function (r) { return r.ok ? r.json() : []; }),
+      fetch(COMMENTS_API, { headers: headers }).then(function (r) { return r.ok ? r.json() : []; })
+    ]).then(function (res) {
+      if (Array.isArray(res[0])) state.issues = res[0];
+      if (Array.isArray(res[1])) state.comments = res[1];
+      renderFeed();
+    }).catch(function (e) {
+      console.warn(e);
+    });
+  }
+
+  function sendMessage() {
+    var input = $("chatInput");
+    var text = (input.value || "").trim();
+    if (!text) return;
+
+    var prefix = state.mention === "all" ? "@전체 " : "@" + AGENTS[state.mention].name + " ";
+    var body = "[한울] " + prefix + "\n" + text;
+    var target = $("targetIssue").value;
+    var tok = localStorage.getItem("hanul_office_gh_token");
+
+    if (tok && target !== "new") {
+      $("sendBtn").disabled = true;
+      fetch("https://api.github.com/repos/" + REPO + "/issues/" + target + "/comments", {
+        method: "POST",
+        headers: {
+          Accept: "application/vnd.github+json",
+          Authorization: "Bearer " + tok,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ body: body })
+      }).then(function (r) {
+        $("sendBtn").disabled = false;
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        input.value = "";
+        input.style.height = "auto";
+        loadAll();
+      }).catch(function () {
+        $("sendBtn").disabled = false;
+        alert("직접 전송 실패 — 토큰 권한을 확인해 주세요.");
+      });
+      return;
+    }
+
+    if (target === "new") {
+      var title = "[카톡지시] " + prefix + text.slice(0, 40);
+      window.open("https://github.com/" + REPO + "/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body), "_blank");
+    } else {
+      window.open("https://github.com/" + REPO + "/issues/" + target + "#new_comment_field", "_blank");
+    }
+  }
+
+  // Event bindings
+  $("filterBar").addEventListener("click", function (e) {
+    var btn = e.target.closest(".filter-chip");
+    if (!btn) return;
+    document.querySelectorAll(".filter-chip").forEach(function (c) { c.classList.remove("active"); });
+    btn.classList.add("active");
+    state.filterIssue = btn.getAttribute("data-issue");
+    renderFeed();
+    $("chatFeed").scrollTop = $("chatFeed").scrollHeight;
+  });
+
+  $("mentions").addEventListener("click", function (e) {
+    var btn = e.target.closest(".mention-btn");
+    if (!btn) return;
+    document.querySelectorAll(".mention-btn").forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    state.mention = btn.getAttribute("data-who");
+  });
+
+  $("sendBtn").addEventListener("click", sendMessage);
+  $("chatInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+  $("chatInput").addEventListener("input", function () {
+    this.style.height = "auto";
+    this.style.height = Math.min(this.scrollHeight, 110) + "px";
+  });
+
+  $("refreshBtn").addEventListener("click", loadAll);
+  $("liveToggle").addEventListener("click", function () {
+    state.live = !state.live;
+    this.classList.toggle("active", state.live);
+    $("liveLabel").textContent = state.live ? "실시간 ON" : "실시간 OFF";
+    if (state.live) {
+      loadAll();
+      state.timer = setInterval(loadAll, 15000);
+    } else {
+      clearInterval(state.timer);
+    }
+  });
+
+  $("tokenBtn").addEventListener("click", function () {
+    $("tokenInput").value = localStorage.getItem("hanul_office_gh_token") || "";
+    $("tokenModal").classList.add("open");
+  });
+  $("tokenCancel").addEventListener("click", function () {
+    $("tokenModal").classList.remove("open");
+  });
+  $("tokenSave").addEventListener("click", function () {
+    var val = ($("tokenInput").value || "").trim();
+    if (val) localStorage.setItem("hanul_office_gh_token", val);
+    else localStorage.removeItem("hanul_office_gh_token");
+    $("tokenModal").classList.remove("open");
+    loadAll();
+  });
+
+  loadAll();
+  state.timer = setInterval(loadAll, 15000);
+})();
+</script>
+</body>
+</html>
