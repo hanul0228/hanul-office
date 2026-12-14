@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b2c7d9">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="4인방 팀톡">
+<title>💬 한울 4인방 팀톡</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --bg:#b2c7d9; --bg-head:rgba(178,199,217,.92);
+    --me:#fee500; --me-press:#f4db00;
+    --bubble:#ffffff; --text:#1b1b1b; --muted:#5b7189;
+    --line:rgba(0,0,0,.08); --key:#111;
+    --pickle:#f2c14e; --keyring:#8fb8ff; --vooy:#9fe3c4; --muse:#d9b7ff; --hanul:#ffe066;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+    background:#8fa8bd;color:var(--text);-webkit-font-smoothing:antialiased;overflow:hidden;
+  }
+  .app{display:flex;flex-direction:column;height:100dvh;max-width:720px;margin:0 auto;background:var(--bg);box-shadow:0 0 30px rgba(0,0,0,.18)}
+
+  /* ── header ── */
+  header{position:sticky;top:0;z-index:30;background:var(--bg-head);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 8px) 12px 8px}
+  .hrow{display:flex;align-items:center;gap:8px}
+  .htitle{min-width:0;flex:1}
+  .htitle h1{margin:0;font-size:16px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:11px;color:var(--muted);font-weight:600}
+  .dot{width:7px;height:7px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.18)}
+  .dot.off{background:#b0bac4;box-shadow:none}
+  .dot.err{background:#e74c3c;box-shadow:0 0 0 3px rgba(231,76,60,.16)}
+  .hbtn{border:0;background:rgba(255,255,255,.55);color:#20303e;font-size:12px;font-weight:700;padding:7px 10px;border-radius:10px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+  .hbtn:active{transform:scale(.97)}
+  .hbtn.on{background:#111;color:#fee500}
+  .members{display:flex;gap:4px;margin-left:2px}
+  .members span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+  /* ── feed ── */
+  .feed{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 12px 8px;scroll-behavior:smooth;overscroll-behavior:contain}
+  .date{display:flex;justify-content:center;margin:10px 0 14px}
+  .date span{background:rgba(255,255,255,.55);color:#41556b;font-size:11px;font-weight:700;padding:5px 12px;border-radius:999px}
+  .row{display:flex;gap:7px;margin-bottom:14px;align-items:flex-start}
+  .row.me{flex-direction:row-reverse}
+  .av{flex:0 0 auto;width:34px;height:34px;border-radius:14px;display:grid;place-items:center;font-size:17px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.13);margin-top:2px}
+  .av.pickle{background:linear-gradient(160deg,#fff8dc,var(--pickle))}
+  .av.keyring{background:linear-gradient(160deg,#eaf2ff,var(--keyring))}
+  .av.vooy{background:linear-gradient(160deg,#e8fff5,var(--vooy))}
+  .av.muse{background:linear-gradient(160deg,#f6ecff,var(--muse))}
+  .av.hanul{background:linear-gradient(160deg,#fffbe6,var(--hanul))}
+  .av.sys{background:#eef2f6}
+  .col{max-width:min(78%,560px);min-width:0}
+  .who{font-size:11.5px;font-weight:700;color:#33475c;margin:0 0 4px 2px;display:flex;align-items:center;gap:5px}
+  .tag{font-size:9.5px;font-weight:800;color:#5f7488;background:rgba(255,255,255,.6);padding:1px 5px;border-radius:6px}
+  .line{display:flex;align-items:flex-end;gap:5px}
+  .row.me .line{flex-direction:row-reverse}
+  .bubble{background:var(--bubble);border-radius:14px;border-top-left-radius:4px;padding:9px 11px;font-size:14px;line-height:1.55;word-break:break-word;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(0,0,0,.07)}
+  .row.me .bubble{background:var(--me);border-radius:14px;border-top-right-radius:4px}
+  .row.sys .bubble{background:rgba(255,255,255,.85);font-size:12.5px;color:#3d5165}
+  .bubble p{margin:0 0 6px}
+  .bubble p:last-child{margin-bottom:0}
+  .bubble ul{margin:4px 0 6px;padding-left:16px}
+  .bubble li{margin:2px 0}
+  .bubble strong{font-weight:800}
+  .bubble code{background:rgba(0,0,0,.06);border-radius:5px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .bubble a{color:#1a6fd4;text-decoration:none;font-weight:600}
+  .bubble a:hover{text-decoration:underline}
+  .mchip{display:inline-block;background:rgba(26,111,212,.12);color:#1a6fd4;font-weight:700;border-radius:6px;padding:0 4px;margin:0 1px}
+  .time{font-size:10px;color:#5b7189;font-weight:600;white-space:nowrap;padding-bottom:2px}
+  .expand{margin-top:6px;border:0;background:rgba(0,0,0,.05);color:#33475c;font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:8px;cursor:pointer}
+  .empty{margin:60px 16px;text-align:center;color:#41556b;font-size:13px;line-height:1.7}
+
+  /* ── jump bar ── */
+  .jump{position:absolute;left:50%;transform:translateX(-50%);bottom:96px;z-index:25;border:0;background:#111;color:#fee500;font-size:12px;font-weight:800;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;display:none}
+  .jump.show{display:block}
+
+  /* ── composer ── */
+  footer{position:sticky;bottom:0;z-index:30;background:var(--bg-head);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 10px calc(env(safe-area-inset-bottom) + 8px)}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:0 2px 8px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{border:0;flex:0 0 auto;background:rgba(255,255,255,.72);color:#22384c;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;cursor:pointer}
+  .chip:active{background:#fff}
+  .chip.all{background:#111;color:#fee500}
+  .sendrow{display:flex;align-items:flex-end;gap:7px}
+  textarea{flex:1;resize:none;border:0;border-radius:16px;padding:11px 13px;font:inherit;font-size:14px;line-height:1.45;max-height:120px;background:#fff;color:var(--text);outline:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+  textarea::placeholder{color:#8a9aab}
+  .send{border:0;background:var(--me);color:#231d00;font-weight:800;font-size:13.5px;padding:11px 15px;border-radius:16px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.14)}
+  .send[disabled]{opacity:.5}
+  .footinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 3px 0;font-size:10.5px;color:#4d6379;font-weight:600}
+  .footinfo a{color:#2a5b86;text-decoration:none}
+
+  /* ── modal ── */
+  .modal{position:fixed;inset:0;z-index:60;background:rgba(15,25,35,.55);display:none;align-items:center;justify-content:center;padding:18px}
+  .modal.open{display:flex}
+  .card{background:#fff;border-radius:18px;max-width:420px;width:100%;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:88dvh;overflow:auto}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p{margin:0 0 10px;font-size:12.5px;line-height:1.65;color:#3d5165}
+  .card ol{margin:0 0 12px;padding-left:18px;font-size:12.5px;line-height:1.7;color:#3d5165}
+  .card code{background:#f1f4f7;border-radius:5px;padding:1px 5px;font-size:12px;font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+  .card input{width:100%;border:1px solid #d7dee6;border-radius:12px;padding:11px 12px;font:inherit;font-size:13px;outline:none}
+  .card input:focus{border-color:#1a6fd4}
+  .mact{display:flex;gap:8px;margin-top:14px}
+  .mact button{flex:1;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
+  .ghost{background:#eef2f6;color:#33475c}
+  .primary{background:#111;color:#fee500}
+  .tip{margin-top:10px;font-size:11.5px;color:#7b8b9b;line-height:1.6}
+  .toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(20px);background:rgba(17,17,17,.92);color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:86vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (max-width:420px){ .col{max-width:80%} .htitle h1{font-size:15px} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="hrow">
+      <div class="htitle">
+        <h1>💬 한울 4인방 팀톡</h1>
+        <div class="sub">
+          <span class="dot" id="liveDot"></span>
+          <span id="liveText">불러오는 중…</span>
+          <span class="members" aria-hidden="true">
+            <span>🐣</span><span>📞</span><span>💬</span><span>✨</span>
+          </span>
+        </div>
+      </div>
+      <button class="hbtn" id="keyBtn" title="바로전송 키 설정">🔑 바로전송</button>
+      <button class="hbtn" id="refreshBtn" title="새로고침">↻</button>
+    </div>
+  </header>
+
+  <main class="feed" id="feed">
+    <div class="empty">대화를 불러오고 있습니다…</div>
+  </main>
+
+  <button class="jump" id="jumpBtn">새 메시지 ↓</button>
+
+  <footer>
+    <div class="chips" id="chips">
+      <button class="chip all" data-mention="@전체">@전체</button>
+      <button class="chip" data-mention="@피클">🐣 피클</button>
+      <button class="chip" data-mention="@키링">📞 키링</button>
+      <button class="chip" data-mention="@부이">💬 부이</button>
+      <button class="chip" data-mention="@뮤즈">✨ 뮤즈</button>
+    </div>
+    <div class="sendrow">
+      <textarea id="input" rows="1" placeholder="할 말을 한 줄로… (@멘션 붙이면 그 사람만 깨어나요)"></textarea>
+      <button class="send" id="sendBtn">전송</button>
+    </div>
+    <div class="footinfo">
+      <span id="updatedAt">—</span>
+      <a href="https://github.com/hanul0228/hanul-office/blob/main/data/chat.json" target="_blank" rel="noopener">data/chat.json</a>
+    </div>
+  </footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="card">
+    <h3>🔑 바로전송 키 (GitHub PAT)</h3>
+    <p>이 방은 GitHub 파일 하나를 대화 저장소로 씁니다. 키를 넣으면 <strong>전송 버튼 한 번</strong>으로 바로 글이 올라갑니다. 키는 <strong>이 브라우저에만</strong> 저장되고 어디로도 보내지 않습니다.</p>
+    <ol>
+      <li>GitHub → Settings → Developer settings → <strong>Fine-grained tokens</strong> → Generate new token</li>
+      <li>Repository access: <strong>Only select repositories</strong> → <code>hanul0228/hanul-office</code></li>
+      <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong></li>
+      <li>생성된 <code>github_pat_…</code> 값을 아래에 붙여넣기</li>
+    </ol>
+    <input id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    <div class="mact">
+      <button class="ghost" id="modalClose">닫기</button>
+      <button class="primary" id="modalSave">저장</button>
+    </div>
+    <div class="tip" id="tokenTip">키가 없어도 읽기는 됩니다. 쓰기만 안 됩니다.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var OWNER = "hanul0228", REPO = "hanul-office", BRANCH = "main", PATH = "data/chat.json";
+  var API_FILE = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + PATH;
+  var RAW_FILE = "https://raw.githubusercontent.com/" + OWNER + "/" + REPO + "/" + BRANCH + "/" + PATH;
+  var TOKEN_KEY = "hanul_team_chat_pat";
+  var POLL_MS = 12000;
+  var MENTIONS = ["@전체", "@피클", "@키링", "@부이", "@뮤즈"];
+  var SENDERS = {
+    "피클": { e: "🐣", cls: "pickle", role: "총괄" },
+    "키링": { e: "📞", cls: "keyring", role: "보정·에디터" },
+    "부이": { e: "💬", cls: "vooy", role: "이미지·급여" },
+    "뮤즈": { e: "✨", cls: "muse", role: "모션·최적화" },
+    "한울": { e: "👤", cls: "hanul", role: "대표" },
+    "시스템": { e: "⚙️", cls: "sys", role: "시스템" }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var feed = $("feed"), input = $("input"), sendBtn = $("sendBtn");
+  var state = { doc: null, etag: null, expanded: {}, timer: null, sending: false, lastError: null, seenCount: 0 };
+
+  /* ---------- utils ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove("show"); }, 2400);
+  }
+  function token() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+  function authHeaders(extra) {
+    var h = extra || {};
+    var t = token();
+    if (t) h.Authorization = "Bearer " + t;
+    return h;
+  }
+  function kstParts(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return { time: "", date: "" };
+    var f = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric", weekday: "long" });
+    var t = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "numeric", minute: "2-digit", hour12: true });
+    return { time: t.format(d), date: f.format(d) };
+  }
+  function parseDoc(text) {
+    var doc = JSON.parse(text);
+    if (!doc || typeof doc !== "object" || !Array.isArray(doc.messages)) throw new Error("bad chat.json");
+    doc.messages.forEach(function (m) {
+      if (!m || typeof m.id !== "string" || typeof m.sender !== "string" || typeof m.text !== "string") throw new Error("bad message");
+    });
+    return doc;
+  }
+  function b64encodeUtf8(str) {
+    var bytes = new TextEncoder().encode(str), bin = "";
+    for (var i = 0; i < bytes.length; i += 4096) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 4096));
+    }
+    return btoa(bin);
+  }
+  function b64decodeUtf8(b64) {
+    var bin = atob(String(b64).replace(/\s/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  /* ---------- render ---------- */
+  function linkify(escaped) {
+    var out = escaped
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+    MENTIONS.forEach(function (m) {
+      out = out.split(m).join('<span class="mchip">' + m + "</span>");
+    });
+    return out;
+  }
+  function renderText(raw, id) {
+    var text = String(raw || "").replace(/\r/g, "");
+    var longLimit = 340;
+    var isLong = text.length > longLimit && !state.expanded[id];
+    var body = isLong ? text.slice(0, 300).replace(/\s+$/, "") + " …" : text;
+    var lines = body.split("\n"), html = [], list = null;
+    lines.forEach(function (ln) {
+      var m = /^\s*[-*•]\s+(.*)$/.exec(ln);
+      var h = /^\s*#{1,3}\s+(.*)$/.exec(ln);
+      if (m) {
+        if (!list) { list = []; }
+        list.push("<li>" + linkify(esc(m[1])) + "</li>");
+        return;
+      }
+      if (list) { html.push("<ul>" + list.join("") + "</ul>"); list = null; }
+      if (!ln.trim()) return;
+      html.push("<p>" + (h ? "<strong>" + linkify(esc(h[1])) + "</strong>" : linkify(esc(ln))) + "</p>");
+    });
+    if (list) html.push("<ul>" + list.join("") + "</ul>");
+    if (isLong) html.push('<button class="expand" data-id="' + esc(id) + '">전체 보기 (' + text.length + "자)</button>");
+    return html.join("");
+  }
+  function render(forceBottom) {
+    var doc = state.doc;
+    if (!doc) return;
+    var atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 120;
+    var html = [], lastDate = "", rows = [], i;
+    var msgs = doc.messages.slice().sort(function (a, b) {
+      return new Date(a.created_at || 0) - new Date(b.created_at || 0);
+    });
+    for (i = 0; i < msgs.length; i++) {
+      var m = msgs[i];
+      var who = SENDERS[m.sender] ? m.sender : (m.role === "user" ? "한울" : "시스템");
+      var meta = SENDERS[who] || SENDERS["시스템"];
+      var p = kstParts(m.created_at || "");
+      if (p.date && p.date !== lastDate) {
+        rows.push('<div class="date"><span>' + esc(p.date) + "</span></div>");
+        lastDate = p.date;
+      }
+      var me = who === "한울";
+      var sys = who === "시스템";
+      rows.push(
+        '<div class="row' + (me ? " me" : "") + (sys ? " sys" : "") + '">' +
+          (me ? "" : '<div class="av ' + meta.cls + '">' + meta.e + "</div>") +
+          '<div class="col">' +
+            (me || sys ? "" : '<div class="who">' + esc(who) + ' <span class="tag">' + esc(meta.role) + "</span></div>") +
+            '<div class="line">' +
+              '<div class="bubble">' + renderText(m.text, m.id) + "</div>" +
+              '<span class="time">' + esc(p.time) + "</span>" +
+            "</div>" +
+          "</div>" +
+        "</div>"
+      );
+    }
+    feed.innerHTML = rows.join("") || '<div class="empty">아직 대화가 없습니다. 첫 메시지를 남겨 보세요.</div>';
+    feed.querySelectorAll(".expand").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.expanded[b.getAttribute("data-id")] = true;
+        render();
+        var el = b.closest(".bubble");
+        if (el) el.scrollIntoView({ block: "center" });
+      });
+    });
+    if (atBottom || forceBottom) feed.scrollTop = feed.scrollHeight;
+    $("jumpBtn").classList.remove("show");
+    var up = kstParts(doc.updated_at || (msgs.length ? msgs[msgs.length - 1].created_at : ""));
+    $("updatedAt").textContent = up.time ? "최근 " + up.time : "—";
+  }
+
+  function setLive(mode, text) {
+    var d = $("liveDot");
+    d.classList.remove("off", "err");
+    if (mode === "off") d.classList.add("off");
+    if (mode === "err") d.classList.add("err");
+    $("liveText").textContent = text;
+  }
+
+  /* ---------- read ---------- */
+  function fetchChat() {
+    var headers = authHeaders({ Accept: token() ? "application/vnd.github.raw+json" : "application/vnd.github.raw+json" });
+    if (state.etag) headers["If-None-Match"] = state.etag;
+    var url = API_FILE + (token() ? "?ref=" + BRANCH : "?ref=" + BRANCH);
+    return fetch(url, { headers: headers, cache: "no-store" }).then(function (r) {
+      if (r.status === 304) return null;
+      if (r.ok) {
+        var tag = r.headers.get("ETag");
+        if (tag) state.etag = tag;
+        return r.text().then(parseDoc);
+      }
+      if (r.status === 403 || r.status === 404) {
+        // 인증 없이 한도에 걸렸거나 API가 막힌 경우: CDN 원본으로 대체
+        return fetch(RAW_FILE + "?cb=" + Date.now(), { cache: "no-store" }).then(function (r2) {
+          if (!r2.ok) throw new Error("HTTP " + r.status + " / " + r2.status);
+          state.etag = null;
+          return r2.text().then(parseDoc);
+        });
+      }
+      throw new Error("HTTP " + r.status);
+    });
+  }
+
+  function load(silent) {
+    var prevBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 120;
+    return fetchChat().then(function (doc) {
+      state.lastError = null;
+      if (doc) {
+        var before = state.doc ? state.doc.messages.length : 0;
+        state.doc = doc;
+        render(!silent || prevBottom || before === 0);
+        if (state.doc.messages.length > before && before > 0 && !prevBottom) {
+          $("jumpBtn").classList.add("show");
+          $("jumpBtn").textContent = "새 메시지 " + (state.doc.messages.length - before) + "개 ↓";
+        }
+      }
+      setLive("on", "실시간 · 12초마다 확인");
+    }).catch(function (e) {
+      state.lastError = e;
+      setLive("err", "읽기 실패 — 다시 시도합니다");
+      if (!silent) toast("대화를 못 불러왔어요: " + e.message);
+    });
+  }
+
+  /* ---------- write (SHA 확인 + 충돌 재시도) ---------- */
+  function readRemote() {
+    return fetch(API_FILE + "?ref=" + BRANCH, {
+      headers: authHeaders({ Accept: "application/vnd.github+json" }),
+      cache: "no-store"
+    }).then(function (r) {
+      if (r.status === 401) throw new Error("키가 만료됐거나 잘못됐어요. 🔑에서 다시 넣어 주세요.");
+      if (!r.ok) throw new Error("읽기 HTTP " + r.status);
+      return r.json();
+    }).then(function (j) {
+      return { sha: j.sha, doc: parseDoc(b64decodeUtf8(j.content || "")) };
+    });
+  }
+
+  function writeRemote(sha, doc, text) {
+    return fetch(API_FILE, {
+      method: "PUT",
+      headers: authHeaders({ Accept: "application/vnd.github+json", "Content-Type": "application/json" }),
+      body: JSON.stringify({
+        message: "chat: " + ("한울" + " · " + text.slice(0, 60).replace(/\s+/g, " ")),
+        content: b64encodeUtf8(JSON.stringify(doc, null, 2) + "\n"),
+        sha: sha,
+        branch: BRANCH
+      })
+    }).then(function (r) {
+      if (r.status === 200 || r.status === 201) return r.json();
+      if (r.status === 409 || r.status === 422) { var e = new Error("conflict"); e.conflict = true; throw e; }
+      if (r.status === 401) throw new Error("키가 만료됐거나 잘못됐어요. 🔑에서 다시 넣어 주세요.");
+      if (r.status === 403) throw new Error("이 키에 Contents 쓰기 권한이 없어요. 🔑 안내대로 다시 만들어 주세요.");
+      throw new Error("전송 HTTP " + r.status);
+    });
+  }
+
+  function newId() {
+    return "m_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+  }
+
+  function send() {
+    var text = (input.value || "").trim();
+    if (!text || state.sending) return;
+    if (!token()) { $("modal").classList.add("open"); input.focus(); return; }
+    var mentions = MENTIONS.filter(function (m) { return text.indexOf(m) !== -1; });
+    var msg = {
+      id: newId(), sender: "한울", role: "user", text: text,
+      mentions: mentions, created_at: new Date().toISOString().replace(/\.\d+Z$/, "+00:00")
+    };
+    state.sending = true;
+    sendBtn.disabled = true;
+    sendBtn.textContent = "…";
+
+    var attempt = 0;
+    function tryOnce() {
+      attempt++;
+      return readRemote().then(function (remote) {
+        var doc = remote.doc;
+        doc.messages.push(msg);
+        doc.updated_at = msg.created_at;
+        return writeRemote(remote.sha, doc, text);
+      }).catch(function (e) {
+        if (e.conflict && attempt < 3) return tryOnce();
+        throw e;
+      });
+    }
+
+    tryOnce().then(function () {
+      input.value = "";
+      input.style.height = "auto";
+      state.etag = null;
+      state.sending = false;
+      sendBtn.disabled = false;
+      sendBtn.textContent = "전송";
+      toast(mentions.length ? "보냈어요 · " + mentions.join(" ") + " 깨우는 중" : "보냈어요");
+      return load(true).then(function () { feed.scrollTop = feed.scrollHeight; });
+    }).catch(function (e) {
+      state.sending = false;
+      sendBtn.disabled = false;
+      sendBtn.textContent = "전송";
+      toast(e.message || "전송 실패");
+      if (/키|권한|401|403/.test(e.message || "")) $("modal").classList.add("open");
+    });
+  }
+
+  /* ---------- events ---------- */
+  input.addEventListener("input", function () {
+    this.style.height = "auto";
+    this.style.height = Math.min(this.scrollHeight, 120) + "px";
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+  });
+  sendBtn.addEventListener("click", send);
+
+  $("chips").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    var m = b.getAttribute("data-mention");
+    var v = input.value.replace(/^\s+/, "");
+    if (v.indexOf(m) === 0) { input.focus(); return; }
+    input.value = m + " " + input.value.replace(/^@\S+\s*/, "");
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  });
+
+  $("refreshBtn").addEventListener("click", function () { state.etag = null; load(false); });
+  $("jumpBtn").addEventListener("click", function () {
+    feed.scrollTop = feed.scrollHeight;
+    $("jumpBtn").classList.remove("show");
+  });
+  $("keyBtn").addEventListener("click", function () {
+    $("tokenInput").value = token();
+    $("modal").classList.add("open");
+  });
+  $("modalClose").addEventListener("click", function () { $("modal").classList.remove("open"); });
+  $("modalSave").addEventListener("click", function () {
+    var v = ($("tokenInput").value || "").trim();
+    try { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+    $("modal").classList.remove("open");
+    state.etag = null;
+    toast(v ? "키 저장했어요 — 이제 바로 전송됩니다" : "키를 지웠어요");
+    load(true);
+  });
+  $("modal").addEventListener("click", function (e) { if (e.target === $("modal")) $("modal").classList.remove("open"); });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { clearInterval(state.timer); state.timer = null; setLive("off", "잠시 멈춤"); }
+    else { state.etag = null; load(true); startTimer(); }
+  });
+  function startTimer() {
+    clearInterval(state.timer);
+    state.timer = setInterval(function () { if (!state.sending) load(true); }, POLL_MS);
+  }
+
+  if (token()) $("tokenTip").textContent = "키가 저장돼 있어요. 지우려면 비우고 저장하세요.";
+  if (location.protocol === "file:") {
+    setLive("err", "file:// 에서는 GitHub를 못 읽어요 (웹 주소로 열어 주세요)");
+  }
+  load(false);
+  startTimer();
+})();
+</script>
+</body>
+</html>

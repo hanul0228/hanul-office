@@ -1,0 +1,16 @@
+{
+  "name": "한울 4인방 팀톡",
+  "short_name": "4인방 톡",
+  "description": "한울 · 피클 · 키링 · 부이 · 뮤즈 4인방 단톡방",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#b2c7d9",
+  "theme_color": "#b2c7d9",
+  "lang": "ko",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
