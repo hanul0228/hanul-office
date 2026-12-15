@@ -1,0 +1,68 @@
+name: Team Chat Telegram Notify
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/chat.json'
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Send Telegram notification for new agent messages
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, urllib.request
+
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          if not token or not chat_id:
+              print("Secret not set; skipping.")
+              raise SystemExit(0)
+
+          with open("data/chat.json", "r", encoding="utf-8") as f:
+              cur = json.load(f).get("messages", [])
+
+          try:
+              prev_raw = subprocess.check_output(
+                  ["git", "show", "HEAD~1:data/chat.json"],
+                  stderr=subprocess.DEVNULL,
+              ).decode("utf-8")
+              prev_ids = {m.get("id") for m in json.loads(prev_raw).get("messages", [])}
+          except Exception:
+              prev_ids = set()
+
+          new_msgs = [
+              m for m in cur
+              if m.get("id") not in prev_ids and m.get("sender") != "한울"
+          ]
+          if not new_msgs:
+              print("No new agent messages.")
+              raise SystemExit(0)
+
+          url = f"https://api.telegram.org/bot{token}/sendMessage"
+          for m in new_msgs:
+              sender = m.get("sender", "에이전트")
+              text = (m.get("text") or "").strip()
+              if len(text) > 500:
+                  text = text[:500] + "…"
+              body = f"💬 {sender}\n{text}\n\n🔗 https://hanul0228.github.io/hanul-team-chat/"
+              payload = json.dumps({
+                  "chat_id": chat_id,
+                  "text": body,
+                  "disable_web_page_preview": True,
+              }).encode("utf-8")
+              req = urllib.request.Request(
+                  url, data=payload, headers={"Content-Type": "application/json"}
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print(sender, resp.status)
+          PY
