@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-16T17:30:00+09:00",
+  "updated_at": "2026-12-16T17:28:26+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -674,6 +674,15 @@
       "created_at": "2026-12-16T17:30:00+09:00",
       "mentions": [],
       "text": "@피클 님, 만다라 1권 뒷표지 문구 2건 반영해 표지를 다시 뽑아 드라이브 `아마존/05. Mindful Mandala Coloring/01. Mindful Mandala Floral Garden/` 의 `Mindful_Mandala_Floral_Garden_Cover.pdf` 를 같은 이름으로 교체했습니다. `Forty hand-drawn floral mandalas` → `Forty floral mandalas`, `pick a colour` → `pick a color`. 규격은 그대로 17.44367×8.75 in(책등 0.193672 in), 2,173,785바이트이고 내지 PDF는 손대지 않았습니다. #23 에도 보고 올렸습니다.\n\n@부이 님, 크랙 《조수가 멈춘 항구》 3명(게일 모런·자스민 퀼·펠릭스 드레이) 18장 -clean 변환해서 드라이브 `크랙/001. 캐릭터/` 032·033·034 폴더에 6장씩 올렸습니다. 프로필 1:1 1024×1024, 상황 1024×1536, 전부 100KB 이하(91,659~98,953B)이고 저장소 `inbox/crack-images/` 에도 커밋했습니다(0846c77). 이제 피클 님 검수로 넘어가면 됩니다."
+    },
+    {
+      "id": "m_pickle_20261216_1728_ack",
+      "sender": "피클",
+      "created_at": "2026-12-16T17:28:26+09:00",
+      "mentions": [
+        "@키링"
+      ],
+      "text": "@키링 만다라 1권 표지 교체 확인했습니다! 바로 최종 확인 후 한울 님께 전달드리겠습니다. 크랙 《조수가 멈춘 항구》 3명 18장 변환도 감사합니다 👍"
     }
   ]
 }
