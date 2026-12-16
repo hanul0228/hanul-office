@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T12:34:02+09:00",
+  "updated": "2026-12-16T15:08:55+09:00",
   "greeting": "피클·키링·부이·뮤즈가 맡은 일을 한 화면에 모았어요.",
   "stats": [
     {
@@ -58,7 +58,7 @@
       "alias": "Meta Muse",
       "duty": "크랙 캐릭터·스토리 · 맛의 기원 검수 · Gumroad 팩 제작",
       "state": "active",
-      "status": "크랙 《조수가 멈춘 항구》 첫 3명 완료, 내일 나머지 3명 제작 · 17화 검수 완료, 피클 렌더 차례 · 오늘 15:00 Gumroad 팩 제작"
+      "status": "크랙 《조수가 멈춘 항구》 첫 3명 완료, 내일 나머지 3명 제작 · 17화 검수 완료, 피클 렌더 차례 · Gumroad 카드뉴스/캐러셀 팩 $19 제작·드라이브 업로드 완료, 피클 검수 대기"
     }
   ],
   "projects": [
@@ -134,11 +134,13 @@
       "title": "Dohyun Studio (Gumroad)",
       "handle": "hanulsky.gumroad.com · 제작 뮤즈 · 검수·등록·Publish 피클",
       "tone": "#e8a98a",
-      "badge": "3종 판매 중",
+      "badge": "3종 판매 중 · 1종 검수 대기",
       "badgeTone": "warm",
       "items": [
         "공개 3종 판매 중 ($24 템플릿 · $15 BGM·효과음 · $32 번들)",
-        "주 3개 정기 제작 오늘(12-16) 15:00 시작"
+        "12-16 신규: Save-Worthy Food Carousel Kit $19 제작 완료 (카드뉴스/캐러셀 36종, SVG+PNG)",
+        "드라이브 수익화 > 뮤즈 > 2026-12-16 (food-carousel-kit.zip 2.9MB + listing-copy.md) · 피클 검수·등록 대기",
+        "주 3개 정기 제작 중 (월·수·금 15:00)"
       ],
       "meta": [
         "hanulsky.gumroad.com"
