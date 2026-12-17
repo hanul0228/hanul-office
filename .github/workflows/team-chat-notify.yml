@@ -21,6 +21,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, subprocess, urllib.request
+          from datetime import datetime, timezone, timedelta
 
           token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
           chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
@@ -40,12 +41,29 @@ jobs:
           except Exception:
               prev_ids = set()
 
+          now = datetime.now(timezone.utc)
+          kst = timezone(timedelta(hours=9))
+
+          def is_recent(m):
+              ts = (m.get("created_at") or "").strip()
+              if not ts:
+                  return False
+              try:
+                  dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+                  if dt.tzinfo is None:
+                      dt = dt.replace(tzinfo=kst)
+                  return (now - dt).total_seconds() <= 600
+              except Exception:
+                  return False
+
           new_msgs = [
               m for m in cur
-              if m.get("id") not in prev_ids and m.get("sender") != "한울"
+              if m.get("id") not in prev_ids
+              and m.get("sender") != "한울"
+              and is_recent(m)
           ]
           if not new_msgs:
-              print("No new agent messages.")
+              print("No recent new agent messages.")
               raise SystemExit(0)
 
           url = f"https://api.telegram.org/bot{token}/sendMessage"
