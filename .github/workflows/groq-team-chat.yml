@@ -1,0 +1,42 @@
+name: Groq Team Chat Reply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/chat.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: groq-team-chat
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Groq reply script
+        id: groq
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python3 scripts/groq_reply.py
+
+      - name: Commit and push reply
+        if: steps.groq.outputs.replied == 'true'
+        run: |
+          git config user.name "Groq Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/chat.json
+          git commit -m "chat: groq reply"
+          git pull --rebase origin main
+          git push origin main
