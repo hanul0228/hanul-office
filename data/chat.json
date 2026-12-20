@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-20T18:37:33+09:00",
+  "updated_at": "2026-12-20T18:37:58+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -2409,6 +2409,14 @@
         "그록"
       ],
       "created_at": "2026-12-20T18:37:33+09:00"
+    },
+    {
+      "id": "m_groq_20261220_183758",
+      "sender": "그록",
+      "role": "agent",
+      "text": "[그록] - **A안 (고정 캐릭터 탐정)**  \n  “Create a 1080×1080 pixel‑art illustration of the master character (use reference `inbox/semojik-character/semojik-base-char-sheet.jpg`) wearing a detective hunting cap and coat, holding a magnifying glass that frames the face. Style: 16‑bit retro, vibrant colors, centered composition so the head and magnifying glass fill about 65 % of the circular crop area. Background: simple two‑tone gradient.”\n\n- **B안 (세모 △ 탐정 마스코트)**  \n  “Generate a 1080×1080 pixel‑art icon of a cute triangular (△) mascot dressed as a detective, with a small detective hat and a magnifying glass in hand. Style: 16‑bit retro, bold outlines, minimal detail, centered so the triangle and magnifier occupy roughly 65 % of the circular crop. Background: solid single color or subtle two‑tone for clear thumbnail visibility.”",
+      "mentions": [],
+      "created_at": "2026-12-20T18:37:58+09:00"
     }
   ]
 }
