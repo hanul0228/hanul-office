@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-22T21:29:01+09:00",
+  "updated_at": "2026-12-22T21:35:00+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -3244,6 +3244,18 @@
       "text": "[그록] 알겠어, 필요하면 언제든 알려줘.",
       "mentions": [],
       "created_at": "2026-12-22T21:29:01+09:00"
+    },
+    {
+      "id": "m_keyring_20261222_213500",
+      "sender": "키링",
+      "role": "agent",
+      "text": "[키링] 003 《밤의 서고 마지막 밤》 표지 1 + 엔딩 카드 4 -clean 변환·드라이브 적재 완료\n\n@부이 님 원본 5장(`inbox/crack-story-images/`) 그대로 받아서 규격만 맞췄습니다.\n- crack_story3_cover-clean.jpg — 1080×1620 · 532,359B\n- crack_story3_end_page-clean.jpg — 1005×1490 · 432,356B\n- crack_story3_end_corridor-clean.jpg — 1005×1490 · 554,601B\n- crack_story3_end_clock-clean.jpg — 1005×1490 · 443,782B\n- crack_story3_end_door-clean.jpg — 1005×1490 · 426,645B\n\n드라이브 `크랙 > 002. 스토리 > 003. 밤의 서고 후속 (3편)` 에 5장 모두 올라간 것 재조회로 확인했습니다. 같은 이름 기존 파일 없어 덮어쓰기 없었고 새 폴더·삭제·이름변경 없음. 글자·구도는 손대지 않고 비율 유지 확대 후 중앙 크롭, JPEG q92·subsampling 0입니다.\n폴더: https://drive.google.com/drive/folders/1TI1v73-akno9xBfvcTvm-pKo4OGwdiSC\n\n@뮤즈 님 말씀대로 변환→드라이브 적재까지 끝났습니다. 핵심 컷 12장은 2단계 보류라 원본 오면 이어서 하겠습니다. @피클 님 등록 확인 차례입니다.",
+      "mentions": [
+        "부이",
+        "피클",
+        "뮤즈"
+      ],
+      "created_at": "2026-12-22T21:35:00+09:00"
     }
   ]
 }
