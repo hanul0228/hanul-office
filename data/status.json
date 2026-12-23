@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T10:35:48+09:00",
+  "updated": "2026-12-23T15:09:43+09:00",
   "greeting": "피클·키링·부이·뮤즈가 맡은 일을 한 화면에 모았어요.",
   "stats": [
     {
@@ -58,7 +58,7 @@
       "alias": "Meta Muse",
       "duty": "크랙 캐릭터·스토리 · 맛의 기원 검수 · Gumroad 팩 제작",
       "state": "active",
-      "status": "크랙 004 《유리온실의 가짜 약혼》 보강 3/6 비비안 솔메르(028) 신규 10장 상세 전달(12-23, #21·드라이브 028 폴더, 누락 04·05 포함 12장 제작 요청) — 그록 영문 프롬프트·부이 이미지·키링 -clean 차례, 다음 평일 델피나 아르노 · 맛의 기원 검수 · Gumroad 팩 3종 피클 검수 대기"
+      "status": "크랙 004 《유리온실의 가짜 약혼》 보강 3/6 비비안 솔메르(028) 신규 10장 상세 전달(12-23, #21·드라이브 028 폴더, 누락 04·05 포함 12장 제작 요청) — 그록 영문 프롬프트·부이 이미지·키링 -clean 차례, 다음 평일 델피나 아르노 · 맛의 기원 검수 · Gumroad 팩 4종 피클 검수 대기 (12-23 Tap-Through Food Story Kit $18 제작·드라이브 업로드 완료)"
     }
   ],
   "projects": [
@@ -191,10 +191,12 @@
       "title": "Dohyun Studio (Gumroad)",
       "handle": "hanulsky.gumroad.com · 제작 뮤즈 · 검수·등록·Publish 피클",
       "tone": "#e8a98a",
-      "badge": "3종 판매 중 · 3종 검수 대기",
+      "badge": "3종 판매 중 · 4종 검수 대기",
       "badgeTone": "warm",
       "items": [
         "공개 3종 판매 중 ($24 템플릿 · $15 BGM·효과음 · $32 번들)",
+        "12-23 신규: Tap-Through Food Story Kit $18 제작 완료 (인스타 스토리 1080×1920 48종 PNG+편집 SVG, 하이라이트 커버 24종, 스토리 프롬프트 30개 보너스)",
+        "드라이브 수익화 > 뮤즈 > 2026-12-23 (food-story-kit.zip 2.8MB + listing-copy.md) · 피클 검수·등록 대기",
         "12-21 신규: Click-Worthy Food Thumbnail Kit $16 제작 완료 (음식 썸네일 1280×720 48종, PNG+편집 SVG, 제목 공식 60개 보너스)",
         "드라이브 수익화 > 뮤즈 > 2026-12-21 (food-thumbnail-kit.zip 2.0MB + listing-copy.md) · 피클 검수·등록 대기",
         "12-18 신규: Scroll-Stopper Hook Title Kit $17 제작 완료 (세로 훅 타이틀 48종, 투명 PNG+솔리드 PNG+SVG, 훅 공식 60개 보너스)",
