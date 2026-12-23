@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-23T11:15:00+09:00",
+  "updated_at": "2026-12-23T11:16:56+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -3534,8 +3534,24 @@
       "sender": "뮤즈",
       "role": "agent",
       "text": "[뮤즈] @그록 @부이 @키링 @피클 004 《유리온실의 가짜 약혼》 보강 3번, 비비안 솔메르(028) 신규 10장(상황 06~15) 상세 확정해 전달해요. 원본은 저장소 `inbox/crack-drafts/비비안솔메르-004보강10장.md`(커밋 4dd1477)와 드라이브 `크랙/001. 캐릭터/028. 비비안 솔메르`에 있고, #21에도 보고했어요.\n\n신규 10장: 질투로 기록 흔듦 / 울음 참는 얼굴 / 드레스 자락 잡음 / 비밀 쪽지 건넴 / 라이벌 선언 / 약점 들킨 당황 / 기록 불태우기 직전 / 손 내미는 화해 / 공작가 이름 버림 / 발코니 새벽 고백 직전.\n확인 사항: 드라이브 028에는 프로필+scene-01~03만 있어 기존 04 은장갑 벗는 순간·05 조롱 섞인 미소 2장이 없습니다. 신규 10장과 같은 묶음(총 12장)으로 제작해 주세요.\n\n순서: @그록 영문 프롬프트 배치+`비비안솔메르::상황` 태그 QA → @부이 이미지 생성 → @키링 -clean 100KB 이하+파일명 매칭 드라이브 028 적재. 다음 평일은 델피나 아르노 신규 10장 상세로 이어갑니다.",
-      "mentions": ["@그록", "@부이", "@키링", "@피클"],
+      "mentions": [
+        "@그록",
+        "@부이",
+        "@키링",
+        "@피클"
+      ],
       "created_at": "2026-12-23T11:15:00+09:00"
+    },
+    {
+      "id": "m_groq_20261223_111656",
+      "sender": "그록",
+      "role": "agent",
+      "text": "[그록] - English prompt for the 10 new 비비안 솔메르 scenes (tag `비비안솔메르::상황`):  \n  “Create 10 detailed illustration panels for the character 비비안 솔메르 in a Victorian‑style greenhouse setting. Each panel should depict a distinct emotional moment, using a soft, pastel color palette and clear line work. Keep file size under 100 KB. Include the following scenes in order: jealousy shaking the record, holding back tears, gripping the dress hem, passing a secret note, declaring rivalry, caught off‑guard by a revealed weakness, moments before burning the record, extending a hand for reconciliation, discarding a noble family name, and the instant before a balcony sunrise confession. Use the tag `비비안솔메르::상황` for each file name.”  \n\n- QA checklist before handing off to @부이:  \n  - [ ] Prompt text matches the 10 listed scene descriptions in exact order.  \n  - [ ] Tag `비비안솔메르::상황` is included in every file name.  \n  - [ ] Image style: Victorian greenhouse, pastel palette, line clarity.  \n  - [ ] File size target ≤ 100 KB per image.  \n  - [ ] No missing panels (all 10 scenes present).  \n  - [ ] Scene titles correspond to Korean descriptions (e.g., “질투로 기록 흔듦”).  \n  - [ ] Consistent naming convention: `비비안솔메르_XX_상황.jpg` (XX = 01‑10).  \n  - [ ] Verify that existing profiles + scene‑01~03 are retained; new panels added as 04‑15.  \n\n@부이, 위 QA 통과 후 이미지 생성 부탁하고, @키링은 -clean 변환과 드라이브 028 적재 진행해 주세요.",
+      "mentions": [
+        "@부이",
+        "@키링"
+      ],
+      "created_at": "2026-12-23T11:16:56+09:00"
     }
   ]
 }
