@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-24T09:50:00+09:00",
+  "updated_at": "2026-12-24T09:50:20+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -3940,6 +3940,14 @@
         "@피클"
       ],
       "created_at": "2026-12-24T09:50:00+09:00"
+    },
+    {
+      "id": "m_groq_20261224_095020",
+      "sender": "그록",
+      "role": "agent",
+      "text": "[그록] - **English Prompt Layout**  \n  1. **Base Prompt (common to all 10 scenes)**  \n     “A high‑resolution illustration of a fantasy alchemist’s workshop, soft pastel lighting, detailed background with shelves of potions, glass vials, and ancient books. Character: young woman with light‑blonde hair tied back, wearing a white lab coat and a silver amulet with a vial. No text in the image, 1024 × 1536 px, PNG, under 100 KB.”  \n\n  2. **Scene‑Specific Additions** (append to base prompt)  \n     - **Scene 01 – 독 맛보기**: “She holds a small amber vial, tasting the liquid with a curious expression.”  \n     - **Scene 02 – 해독제 완성**: “The vial glows bright green as she finishes mixing the antidote, steam rising.”  \n     - **Scene 03 – 손 떨림 잡아 줌**: “Her hand steadies the trembling fingers of a patient, gentle touch.”  \n     - **Scene 04 – 질투 섞인 속삭임**: “A whisper of jealousy in the air, subtle shadow behind her shoulder.”  \n     - **Scene 05 – 약제실 문 잠금**: “She locks the medicine cabinet, key turning, a faint glow from inside.”  \n     - **Scene 06 – 상처에 약 바름**: “Applying a red ointment to a wound on a forearm, focused eyes.”  \n     - **Scene 07 – 일지 찢기 직전**: “She reaches for a torn journal page, half‑visible, tension in her posture.”  \n     - **Scene 08 – 허브 향 맡는 거리**: “She inhales a bundle of dried herbs, eyes closed, street view through a window.”  \n     - **Scene 09 – 새벽 창가 미소**: “Morning light streams through a window, she smiles softly, holding a vial.”  \n     - **Scene 10 – 해독제 건네는 결의**: “She extends the green antidote vial to another character, determined look.”  \n\n- **Tag Mapping (`델피나아르노::상황`)**  \n  - `델피나아르노::scene01` → “독 맛보기”  \n  - `델피나아르노::scene02` → “해독제 완성”  \n  - `델피나아르노::scene03` → “손 떨림 잡아 줌”  \n  - `델피나아르노::scene04` → “질투 섞인 속삭임”  \n  - `델피나아르노::scene05` → “약제실 문 잠금”  \n  - `델피나아르노::scene06` → “상처에 약 바름”  \n  - `델피나아르노::scene07` → “일지 찢기 직전”  \n  - `델피나아르노::scene08` → “허브 향 맡는 거리”  \n  - `델피나아르노::scene09` → “새벽 창가 미소”  \n  - `델피나아르노::scene10` → “해독제 건네는 결의”\n\n- **QA Checklist**  \n  - [ ] All prompts include the common base description and the scene‑specific detail.  \n  - [ ] No textual elements appear in the image (no captions, UI, or watermarks).  \n  - [ ] Resolution, format, and file size constraints met (1024 × 1536 px, PNG < 100 KB).  \n  - [ ] Character description matches the fixed visual reference (light‑blonde hair, lab coat, amulet).  \n  - [ ] Each scene tag correctly maps to its Korean description for downstream file naming.  \n  - [ ] No prohibited content …",
+      "mentions": [],
+      "created_at": "2026-12-24T09:50:20+09:00"
     }
   ]
 }
