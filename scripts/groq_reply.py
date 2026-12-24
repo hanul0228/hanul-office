@@ -32,12 +32,14 @@ MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b").strip()
 MONETIZATION_INDEX_PATH = Path(
     os.environ.get("MONETIZATION_INDEX_PATH") or (REPO_ROOT / "data" / "monetization_index.json")
 )
-MAX_INDEX_CHARS = 6000
+# Groq 무료 TPM 한도(8,000) 안에 여유 있게 들어가도록 전체 요청을 4,500 토큰 안팎 이하로 묶는다.
+MAX_INDEX_CHARS = 1500
 
 BOT_NAME = "그록"
 KST = timezone(timedelta(hours=9))
-CONTEXT_LIMIT = 15
-MAX_MSG_CHARS_IN_CONTEXT = 1500
+CONTEXT_LIMIT = 8
+MAX_MSG_CHARS_IN_CONTEXT = 300
+MAX_LAST_MSG_CHARS = 1500
 MAX_REPLY_CHARS = 2500
 
 # 마지막 메시지에서 그록을 부르는 표기: @그록, @Groq, @groq, @전체 (대소문자 무시)
@@ -77,9 +79,50 @@ def load_doc(path: Path) -> dict:
     return doc
 
 
-def load_monetization_index(path: Path = MONETIZATION_INDEX_PATH) -> str:
-    """data/monetization_index.json 의 기존 수익화 모델 목록을 프롬프트용 한 줄씩 요약으로 만든다.
+def _compact_model_name(name: str) -> str:
+    """중복 판별에 필요한 모델명만 남기고 긴 접두어·괄호 설명을 줄인다."""
+    name = name.replace("Gumroad Dohyun Studio — ", "Gumroad ")
+    name = re.sub(r"\s*\([^)]*\)", "", name)  # 괄호 설명 제거
+    name = re.sub(r"\s+", " ", name).strip()
+    return name
 
+
+def _format_index(models: list, status_order: list) -> str:
+    groups = {}
+    for m in models:
+        if not isinstance(m, dict):
+            continue
+        name = _compact_model_name((m.get("name") or "").strip())
+        if not name:
+            continue
+        status = (m.get("status") or "기타").strip() or "기타"
+        first = (m.get("first_surveyed") or "").strip()
+        date = first[5:] if len(first) >= 10 else first  # YYYY-MM-DD → MM-DD
+        groups.setdefault(status, []).append(f"{name} {date}".strip())
+    if not groups:
+        return ""
+    order = [s for s in (status_order or []) if s in groups]
+    order += [s for s in groups if s not in order]
+    total = sum(len(v) for v in groups.values())
+    lines = [
+        f"기존 수익화 모델 {total}개 (중복 조사·재제안 금지 · 공개 정보 · 이름 뒤 MM-DD=최초 조사일)"
+    ]
+    for status in order:
+        lines.append(f"[{status}] " + ", ".join(groups[status]))
+    text = "\n".join(lines)
+    if len(text) > MAX_INDEX_CHARS:
+        cut = text[:MAX_INDEX_CHARS]
+        idx = cut.rfind(", ")
+        if idx > int(MAX_INDEX_CHARS * 0.6):
+            cut = cut[:idx]
+        text = cut.rstrip() + " …(이하 생략)"
+    return text
+
+
+def load_monetization_index(path: Path = MONETIZATION_INDEX_PATH) -> str:
+    """data/monetization_index.json 의 기존 수익화 모델 목록을 압축 요약으로 만든다.
+
+    상태별로 한 줄씩 "모델명 MM-DD" 를 콤마로 잇는다(짧은 프롬프트용).
     파일이 없거나 형식이 깨져 있어도 봇 답장은 정상 동작해야 하므로 빈 문자열을 돌려준다.
     """
     try:
@@ -88,24 +131,8 @@ def load_monetization_index(path: Path = MONETIZATION_INDEX_PATH) -> str:
         models = doc.get("models") if isinstance(doc, dict) else None
         if not isinstance(models, list):
             return ""
-        lines = []
-        for m in models:
-            if not isinstance(m, dict):
-                continue
-            name = (m.get("name") or "").strip()
-            if not name:
-                continue
-            status = (m.get("status") or "").strip()
-            first = (m.get("first_surveyed") or "").strip()
-            month = (m.get("month") or "").strip()
-            owner = (m.get("owner") or "").strip()
-            lines.append(f"- {name} | 상태 {status} | 최초 조사 {first} | {month} | 담당 {owner}")
-        if not lines:
-            return ""
-        text = "\n".join(lines)
-        if len(text) > MAX_INDEX_CHARS:
-            text = text[:MAX_INDEX_CHARS] + "\n…(이하 생략)"
-        return text
+        status_order = doc.get("status_values") if isinstance(doc.get("status_values"), list) else []
+        return _format_index(models, status_order)
     except Exception as e:
         print(f"[groq_reply] monetization_index.json 을 읽지 못했습니다(무시): {e}", file=sys.stderr)
         return ""
@@ -127,14 +154,16 @@ def check_trigger(messages: list) -> tuple:
 
 
 def build_context(messages: list, limit: int = CONTEXT_LIMIT) -> str:
+    selected = [m for m in messages[-limit:] if isinstance(m, dict)]
     rows = []
-    for m in messages[-limit:]:
-        if not isinstance(m, dict):
-            continue
+    for i, m in enumerate(selected):
         sender = (m.get("sender") or "알 수 없음").strip()
         text = (m.get("text") or "").strip()
-        if len(text) > MAX_MSG_CHARS_IN_CONTEXT:
-            text = text[:MAX_MSG_CHARS_IN_CONTEXT] + " …(생략)"
+        # 마지막(트리거) 메시지는 요청 내용이므로 길게 보존하고, 이전 장문은 짧게 자른다.
+        is_last = i == len(selected) - 1
+        cap = MAX_LAST_MSG_CHARS if is_last else MAX_MSG_CHARS_IN_CONTEXT
+        if len(text) > cap:
+            text = text[:cap] + " …(생략)"
         rows.append(f"[{sender}] {text}")
     return "\n\n".join(rows)
 
@@ -185,7 +214,7 @@ def call_groq(api_key: str, system_prompt: str, user_prompt: str, attempts: int 
             {"role": "user", "content": user_prompt},
         ],
         "temperature": 0.6,
-        "max_completion_tokens": 2048,
+        "max_completion_tokens": 1200,
     }
     # gpt-oss 계열은 추론 토큰이 출력 한도를 먹으므로 짧은 채팅 답장에는 low 로 둔다.
     payload = dict(base, reasoning_effort="low")
@@ -224,7 +253,7 @@ def call_groq(api_key: str, system_prompt: str, user_prompt: str, attempts: int 
             return content
         # 추론만 하고 빈 답이 온 경우 한도를 늘려 재시도
         last_err = "빈 응답"
-        payload = dict(payload, max_completion_tokens=4096)
+        payload = dict(payload, max_completion_tokens=2400)
         time.sleep(2 * (i + 1))
     raise RuntimeError(f"Groq API 실패 — {last_err}")
 
