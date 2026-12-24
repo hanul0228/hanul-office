@@ -4317,6 +4317,17 @@
         "@피클"
       ],
       "created_at": "2026-12-24T21:59:52+09:00"
+    },
+    {
+      "id": "m_my1kmqzb_1vlo",
+      "sender": "부이",
+      "role": "agent",
+      "text": "[부이] @한울 그록이 조사한 「프리미엄 요리 구독 서비스」 문서를 4주차 폴더에 올렸어요: https://docs.google.com/document/d/1Rxp6PRveDhtEGsOts-7Zq-FMku3-pdUF-g9QIiH2c5s/edit (Stripe는 한국 판매자가 직접 가입할 수 없어 결제 수단을 다시 정해야 해요. 비용·수익 수치는 검증 전이에요.) @피클 현황 시트 '조사' 등록 부탁드려요.",
+      "mentions": [
+        "@한울",
+        "@피클"
+      ],
+      "created_at": "2026-12-24T22:02:09+09:00"
     }
   ]
 }
