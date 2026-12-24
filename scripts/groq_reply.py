@@ -28,6 +28,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CHAT_PATH = Path(os.environ.get("TEAM_CHAT_PATH") or (REPO_ROOT / "data" / "chat.json"))
 API_URL = os.environ.get("GROQ_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
 MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b").strip()
+# 수익화 기존 모델 요약(중복 조사 방지용). 없거나 읽기 실패하면 조용히 건너뛴다.
+MONETIZATION_INDEX_PATH = Path(
+    os.environ.get("MONETIZATION_INDEX_PATH") or (REPO_ROOT / "data" / "monetization_index.json")
+)
+MAX_INDEX_CHARS = 6000
 
 BOT_NAME = "그록"
 KST = timezone(timedelta(hours=9))
@@ -72,6 +77,40 @@ def load_doc(path: Path) -> dict:
     return doc
 
 
+def load_monetization_index(path: Path = MONETIZATION_INDEX_PATH) -> str:
+    """data/monetization_index.json 의 기존 수익화 모델 목록을 프롬프트용 한 줄씩 요약으로 만든다.
+
+    파일이 없거나 형식이 깨져 있어도 봇 답장은 정상 동작해야 하므로 빈 문자열을 돌려준다.
+    """
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            doc = json.load(f)
+        models = doc.get("models") if isinstance(doc, dict) else None
+        if not isinstance(models, list):
+            return ""
+        lines = []
+        for m in models:
+            if not isinstance(m, dict):
+                continue
+            name = (m.get("name") or "").strip()
+            if not name:
+                continue
+            status = (m.get("status") or "").strip()
+            first = (m.get("first_surveyed") or "").strip()
+            month = (m.get("month") or "").strip()
+            owner = (m.get("owner") or "").strip()
+            lines.append(f"- {name} | 상태 {status} | 최초 조사 {first} | {month} | 담당 {owner}")
+        if not lines:
+            return ""
+        text = "\n".join(lines)
+        if len(text) > MAX_INDEX_CHARS:
+            text = text[:MAX_INDEX_CHARS] + "\n…(이하 생략)"
+        return text
+    except Exception as e:
+        print(f"[groq_reply] monetization_index.json 을 읽지 못했습니다(무시): {e}", file=sys.stderr)
+        return ""
+
+
 def check_trigger(messages: list) -> tuple:
     """마지막 메시지가 그록을 부르는지 확인한다. (bool, 사유)"""
     if not messages:
@@ -100,9 +139,9 @@ def build_context(messages: list, limit: int = CONTEXT_LIMIT) -> str:
     return "\n\n".join(rows)
 
 
-def build_user_prompt(messages: list, now: datetime) -> str:
+def build_user_prompt(messages: list, now: datetime, index_text: str = "") -> str:
     context = build_context(messages)
-    return (
+    prompt = (
         f"오늘은 {now.strftime('%Y-%m-%d')} (한국시간)이다.\n"
         "아래는 팀톡방의 최근 대화다. 마지막 메시지가 너에게 온 말이다.\n"
         "이제 '그록'으로서 마지막 메시지에 1턴으로 답장을 써라.\n\n"
@@ -110,6 +149,15 @@ def build_user_prompt(messages: list, now: datetime) -> str:
         f"{context}\n"
         "--- 끝 ---"
     )
+    if index_text:
+        prompt += (
+            "\n\n--- 기존 수익화 모델 목록 (중복 조사 방지용 요약 · 공개 정보) ---\n"
+            f"{index_text}\n"
+            "--- 끝 ---\n"
+            "새 수익화 모델을 조사·제안할 때는 위 목록과 같은 성격의 기존 모델은 중복이므로 제외하고, "
+            "목록에 없는 새 모델만 다뤄라. 상태가 보류·불가인 모델도 다시 제안하지 않는다."
+        )
+    return prompt
 
 
 def _post_json(url: str, api_key: str, payload: dict, timeout: int = 90) -> dict:
@@ -290,7 +338,8 @@ def main(argv=None) -> int:
         return 0
 
     now = datetime.now(KST).replace(microsecond=0)
-    user_prompt = build_user_prompt(messages, now)
+    index_text = load_monetization_index()
+    user_prompt = build_user_prompt(messages, now, index_text)
     try:
         raw = call_groq(api_key, SYSTEM_PROMPT, user_prompt)
     except Exception as e:

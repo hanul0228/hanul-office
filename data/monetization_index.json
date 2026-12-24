@@ -1,0 +1,276 @@
+{
+  "updated_at": "2026-12-24",
+  "source": "2026_수익화현황정리 시트 (12월 탭 · 조사→진행→대기→보류→중단→불가 순)",
+  "status_values": [
+    "조사",
+    "진행",
+    "대기",
+    "보류",
+    "중단",
+    "불가"
+  ],
+  "counts": {
+    "조사": 2,
+    "진행": 9,
+    "대기": 13,
+    "보류": 6,
+    "중단": 0,
+    "불가": 6,
+    "합계": 36
+  },
+  "note": "기존 수익화 모델 요약(중복 조사 방지용). 모델명·상태·최초 조사일·월·담당만 포함하며 금액·상세 전략·URL·계정 정보는 넣지 않는다. 집계 제외 트랙(시트 참고_다른트랙): 아마존 KDP 컬러링북, 크랙 《밤의 서고》, 해외 UGC(도현 캐릭터), 쿠팡 무재고 위탁판매, 콘텐츠 채널(맛의 기원·사유 제주·세모직) — 신규 조사에서 함께 제외한다.",
+  "models": [
+    {
+      "name": "탈잉 온라인 클래스·VOD 판매",
+      "status": "조사",
+      "first_surveyed": "2026-12-24",
+      "month": "2026-12",
+      "owner": "키링"
+    },
+    {
+      "name": "Apple App Store 유료 앱 (AI 제작 소형 앱 판매)",
+      "status": "조사",
+      "first_surveyed": "2026-12-24",
+      "month": "2026-12",
+      "owner": "부이"
+    },
+    {
+      "name": "포스타입 유료 외전·멤버십 (크랙 세계관 독점 외전)",
+      "status": "진행",
+      "first_surveyed": "2026-12-24",
+      "month": "2026-12",
+      "owner": "뮤즈"
+    },
+    {
+      "name": "크몽 비대면 동네 가게 정보 세팅",
+      "status": "진행",
+      "first_surveyed": "2026-12-23",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "AI 사주·신년운세 — saju-ai 무료 웹 + 크몽 「2027 정미년 AI 신년운세 사주 리포트」",
+      "status": "진행",
+      "first_surveyed": "2026-12-17",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "크몽 디지털 팩 ① 음식 인스타 카드뉴스 템플릿 36종",
+      "status": "진행",
+      "first_surveyed": "2026-12-16",
+      "month": "2026-12",
+      "owner": "뮤즈 · 피클"
+    },
+    {
+      "name": "Gumroad Dohyun Studio — Food Creator Starter Bundle",
+      "status": "진행",
+      "first_surveyed": "2026-12-13",
+      "month": "2026-12",
+      "owner": "뮤즈 · 피클"
+    },
+    {
+      "name": "Gumroad Dohyun Studio — 모션그래픽 템플릿팩",
+      "status": "진행",
+      "first_surveyed": "2026-12-10",
+      "month": "2026-12",
+      "owner": "뮤즈 · 피클"
+    },
+    {
+      "name": "Gumroad Dohyun Studio — Kitchen & Cafe BGM·효과음 팩",
+      "status": "진행",
+      "first_surveyed": "2026-12-10",
+      "month": "2026-12",
+      "owner": "뮤즈"
+    },
+    {
+      "name": "크몽 ① 숏폼 수익화 운영 키트",
+      "status": "진행",
+      "first_surveyed": "2026-12-08",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "크몽 ② AI 홍보 이미지·릴스 컷 제작",
+      "status": "진행",
+      "first_surveyed": "2026-12-08",
+      "month": "2026-12",
+      "owner": "키링 · 피클"
+    },
+    {
+      "name": "수익화 랩 3순위 — 디지털 가이드 v1",
+      "status": "대기",
+      "first_surveyed": "2026-12-24",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "리틀리(Littly) 링크결제 — 국내 디지털 상품 직판 (함덕·조천 뚜벅이 로컬 노트 PDF 1호)",
+      "status": "대기",
+      "first_surveyed": "2026-12-24",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "Gumroad Dohyun Studio — Tap-Through Food Story Kit",
+      "status": "대기",
+      "first_surveyed": "2026-12-23",
+      "month": "2026-12",
+      "owner": "뮤즈 · 피클"
+    },
+    {
+      "name": "수익화 랩 1순위 — 함덕 음식점 5곳 지도·블로그·당근 세팅 제안",
+      "status": "대기",
+      "first_surveyed": "2026-12-23",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "수익화 랩 2순위 — 쿠팡파트너스 소모품 제휴 링크",
+      "status": "대기",
+      "first_surveyed": "2026-12-23",
+      "month": "2026-12",
+      "owner": "피클 · 부이 · 그록 · 키링"
+    },
+    {
+      "name": "Gumroad Dohyun Studio — Click-Worthy Food Thumbnail Kit",
+      "status": "대기",
+      "first_surveyed": "2026-12-21",
+      "month": "2026-12",
+      "owner": "뮤즈 · 피클"
+    },
+    {
+      "name": "크몽 병행 ② 음식 릴스·쇼츠 모션 템플릿 팩",
+      "status": "대기",
+      "first_surveyed": "2026-12-18",
+      "month": "2026-12",
+      "owner": "뮤즈 · 피클"
+    },
+    {
+      "name": "크몽 병행 ③ 주방·카페 BGM·효과음 팩 MP3",
+      "status": "대기",
+      "first_surveyed": "2026-12-18",
+      "month": "2026-12",
+      "owner": "뮤즈 · 피클"
+    },
+    {
+      "name": "Gumroad Dohyun Studio — Scroll-Stopper Hook Title Kit",
+      "status": "대기",
+      "first_surveyed": "2026-12-18",
+      "month": "2026-12",
+      "owner": "뮤즈 · 피클"
+    },
+    {
+      "name": "OGQ 마켓 — 스티커 판매",
+      "status": "대기",
+      "first_surveyed": "2026-12-18",
+      "month": "2026-12",
+      "owner": "뮤즈"
+    },
+    {
+      "name": "마플샵 POD 굿즈 (기원이·크랙 캐릭터)",
+      "status": "대기",
+      "first_surveyed": "2026-12-17",
+      "month": "2026-12",
+      "owner": "부이"
+    },
+    {
+      "name": "부크크 자가출판 (한국어 전자책·POD 종이책)",
+      "status": "대기",
+      "first_surveyed": "2026-12-17",
+      "month": "2026-12",
+      "owner": "키링"
+    },
+    {
+      "name": "LINE Creators Market — 음식 캐릭터 스티커",
+      "status": "대기",
+      "first_surveyed": "2026-12-17",
+      "month": "2026-12",
+      "owner": "뮤즈"
+    },
+    {
+      "name": "노션 템플릿 (냉장고·식재료 재고 관리)",
+      "status": "보류",
+      "first_surveyed": "2026-12-10",
+      "month": "2026-12",
+      "owner": "부이"
+    },
+    {
+      "name": "Etsy KoreanNoteStudio — 한국어 학습 프린터블 1~3호",
+      "status": "보류",
+      "first_surveyed": "2026-12-10",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "Adobe Stock AI 스톡",
+      "status": "보류",
+      "first_surveyed": "2026-12-10",
+      "month": "2026-12",
+      "owner": "키링"
+    },
+    {
+      "name": "Outlier (Scale AI) 한국어 평가 지원",
+      "status": "보류",
+      "first_surveyed": "2026-12-08",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "숨고 고수 — AI 홍보 이미지·릴스 제작",
+      "status": "보류",
+      "first_surveyed": "2026-12-08",
+      "month": "2026-12",
+      "owner": "부이"
+    },
+    {
+      "name": "UserTesting — 사용성 테스트 참가",
+      "status": "보류",
+      "first_surveyed": "2026-12-08",
+      "month": "2026-12",
+      "owner": "키링"
+    },
+    {
+      "name": "Medium 영문 파트너 프로그램 (영문 칼럼 · 회원 독서 시간 정산)",
+      "status": "불가",
+      "first_surveyed": "2026-12-24",
+      "month": "2026-12",
+      "owner": "부이"
+    },
+    {
+      "name": "카카오 이모티콘",
+      "status": "불가",
+      "first_surveyed": "2026-12-06",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "크라우드웍스 등 데이터 라벨링",
+      "status": "불가",
+      "first_surveyed": "2026-12-06",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "얼굴 없는 유튜브 자동화 (수면·역사 다큐)",
+      "status": "불가",
+      "first_surveyed": "2026-12-06",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "자본·원금 필요 모델 3종 (배당 ETF·코인 스테이킹·쇼핑몰 자동위탁)",
+      "status": "불가",
+      "first_surveyed": "2026-12-06",
+      "month": "2026-12",
+      "owner": "피클"
+    },
+    {
+      "name": "당근 중간광고",
+      "status": "불가",
+      "first_surveyed": "2026-12-06",
+      "month": "2026-12",
+      "owner": "피클"
+    }
+  ]
+}
