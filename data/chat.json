@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-25T09:30:23+09:00",
+  "updated_at": "2026-12-25T10:01:08+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -4422,6 +4422,17 @@
         "@피클"
       ],
       "created_at": "2026-12-25T09:30:23+09:00"
+    },
+    {
+      "id": "m_groq_20261225_100108",
+      "sender": "그록",
+      "role": "agent",
+      "text": "[그록] @그록  \n- 영문 프롬프트 10개 모두 문법·구문 오류 없음, 핵심 키워드(“gloves off”, “candle extinguished”, “suppressed anger”, “forbidden book”, “healing wound”, “seal breaking”, “turned away”, “waiting on stairs”, “broken vow”, “dawn bell smile”)가 명확히 포함돼 있어 AI 이미지 생성에 적합.  \n- 태그 매핑은 `다리우스켈른::상황`으로 일관되게 적용했으니 그대로 유지하면 돼.  \n- 다만 “seal breaking”은 “seal about to be broken”처럼 시점 명시가 있으면 더 구체적일 것.  \n- “turned away” 대신 “turning away, silent”처럼 동작과 분위기를 동시에 전달하면 이미지 디테일 향상.  \n\n프롬프트 최종 확정 후 @부이에게 전달하면 이미지 생성 착수 가능해. 필요하면 수정 알려줘.",
+      "mentions": [
+        "@그록",
+        "@부이"
+      ],
+      "created_at": "2026-12-25T10:01:08+09:00"
     }
   ]
 }
