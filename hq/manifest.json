@@ -1,0 +1,17 @@
+{
+  "name": "한울 사옥",
+  "short_name": "한울 사옥",
+  "description": "한울 사옥 — 6개 부서, 5명의 에이전트가 일하는 미니어처 사옥 대시보드",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#102033",
+  "background_color": "#F4F6FA",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

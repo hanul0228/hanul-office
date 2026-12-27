@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한울 사옥</title>
+<meta name="description" content="한울 사옥 — 6개 부서, 5명의 에이전트가 일하는 미니어처 사옥 대시보드">
+<meta name="theme-color" content="#102033">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="한울 사옥">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="hero">
+    <div class="hero__bar">
+      <div class="brand">
+        <img class="brand__icon" src="assets/icon-192.png" width="40" height="40" alt="">
+        <div class="brand__text">
+          <p class="brand__kicker">HANUL HQ</p>
+          <h1 class="brand__title">한울 사옥</h1>
+        </div>
+      </div>
+      <div class="hero__actions">
+        <span class="live-chip" id="liveChip" data-state="loading"><span class="live-chip__dot" aria-hidden="true"></span><span id="liveText">연결 중</span></span>
+        <button class="icon-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="hero__sub" id="heroSub">5명의 에이전트가 6개 부서에서 일하고 있어요.</p>
+
+    <div class="stats" id="stats" aria-label="사옥 요약">
+      <div class="stat">
+        <span class="stat__value" id="statDept">6</span>
+        <span class="stat__label">부서</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value" id="statAgents">5</span>
+        <span class="stat__label">에이전트</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value" id="statTracks">12</span>
+        <span class="stat__label">활성 트랙</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value stat__value--time" id="statUpdated">—</span>
+        <span class="stat__label">최근 갱신</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="building-card" aria-labelledby="mapTitle">
+      <div class="building-card__head">
+        <div>
+          <h2 class="section-title" id="mapTitle">사옥 안내도</h2>
+          <p class="section-sub" id="floorHint">핀을 누르면 부서 상세를 볼 수 있어요</p>
+        </div>
+        <button class="label-toggle" id="labelToggle" type="button" aria-pressed="false">라벨 숨김</button>
+      </div>
+
+      <div class="building-stage" id="buildingStage">
+        <img class="building-stage__img" src="assets/hq-isometric.png" width="1024" height="1024" alt="화이트와 네이비 톤의 3D 아이소메트릭 한울 사옥 일러스트" decoding="async">
+        <div class="pins" id="pins"></div>
+      </div>
+
+      <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="층별 보기">
+        <button class="floor-tab is-active" type="button" role="tab" aria-selected="true" data-floor="all">전체</button>
+        <button class="floor-tab" type="button" role="tab" aria-selected="false" data-floor="roof">루프탑</button>
+        <button class="floor-tab" type="button" role="tab" aria-selected="false" data-floor="2f">2층</button>
+        <button class="floor-tab" type="button" role="tab" aria-selected="false" data-floor="1f">1층</button>
+      </div>
+    </section>
+
+    <section class="depts-section" aria-labelledby="deptTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="deptTitle">부서</h2>
+        <span class="section-count" id="deptCount">6개 부서</span>
+      </div>
+      <div class="dept-grid" id="deptGrid"></div>
+    </section>
+
+    <footer class="foot">
+      <p>한울 사옥 · 공개 정보만 담은 사옥 대시보드</p>
+      <p class="foot__links"><a href="../">비서실</a><span aria-hidden="true">·</span><a href="../team-chat/">팀톡</a></p>
+    </footer>
+
+  </main>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+<section class="sheet" id="deptSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet__grabber" aria-hidden="true"></div>
+  <button class="sheet__close" id="sheetClose" type="button" aria-label="닫기">✕</button>
+
+  <div class="sheet__scroll" id="sheetScroll">
+    <header class="sheet__head">
+      <span class="floor-badge" id="sheetFloor">2층</span>
+      <h2 class="sheet__title" id="sheetTitle">부서</h2>
+      <p class="sheet__tagline" id="sheetTagline"></p>
+    </header>
+
+    <section class="sheet__section">
+      <h3 class="sheet__label">담당 에이전트</h3>
+      <div class="agent-list" id="sheetAgents"></div>
+    </section>
+
+    <section class="sheet__section">
+      <h3 class="sheet__label">역할 요약</h3>
+      <p class="sheet__desc" id="sheetDesc"></p>
+    </section>
+
+    <section class="sheet__section">
+      <h3 class="sheet__label">진행 현황 <span class="sheet__source" id="sheetSource"></span></h3>
+      <div class="proj-list" id="sheetProjects"></div>
+      <p class="sheet__note" id="sheetNote"></p>
+    </section>
+  </div>
+
+  <div class="sheet__actions">
+    <a class="btn btn--primary" href="../team-chat/" target="_blank" rel="noopener">팀톡 바로가기 <span aria-hidden="true">↗</span></a>
+    <a class="btn btn--ghost" href="../" target="_blank" rel="noopener">비서실 바로가기 <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<noscript><p class="noscript">한울 사옥을 보려면 JavaScript를 켜 주세요.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
