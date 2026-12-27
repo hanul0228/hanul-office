@@ -32,15 +32,20 @@ MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b").strip()
 MONETIZATION_INDEX_PATH = Path(
     os.environ.get("MONETIZATION_INDEX_PATH") or (REPO_ROOT / "data" / "monetization_index.json")
 )
-# Groq 무료 TPM 한도(8,000) 안에 여유 있게 들어가도록 전체 요청을 4,500 토큰 안팎 이하로 묶는다.
+# Groq 무료 한도(8,000 tokens/요청) 안에 넉넉히 들어가도록 대화 컨텍스트·출력 한도를 묶는다.
+# 최근 8개 메시지 · 이전 메시지 300자 · 마지막(트리거) 메시지 500자 · 전체 3,500자 상한.
+# → 입력(시스템+수익화 인덱스 포함) 최대 약 4,400토큰 + max_completion_tokens 900토큰 ≈ 5,300토큰.
 MAX_INDEX_CHARS = 1500
 
 BOT_NAME = "그록"
 KST = timezone(timedelta(hours=9))
 CONTEXT_LIMIT = 8
 MAX_MSG_CHARS_IN_CONTEXT = 300
-MAX_LAST_MSG_CHARS = 1500
+MAX_LAST_MSG_CHARS = 500
+MAX_CONTEXT_CHARS = 3500
 MAX_REPLY_CHARS = 2500
+MAX_COMPLETION_TOKENS = 900
+MAX_COMPLETION_TOKENS_RETRY = 1200
 
 # 마지막 메시지에서 그록을 부르는 표기: @그록, @Groq, @groq, @전체 (대소문자 무시)
 TRIGGER_RE = re.compile(r"@(?:그록|groq|전체)", re.IGNORECASE)
@@ -157,18 +162,43 @@ def check_trigger(messages: list) -> tuple:
 
 
 def build_context(messages: list, limit: int = CONTEXT_LIMIT) -> str:
+    """최근 메시지만 골라 Groq 요청 상한 안에 들어가는 대화 기록을 만든다.
+
+    - 최근 CONTEXT_LIMIT(8)개 메시지만 포함한다.
+    - 이전 메시지는 MAX_MSG_CHARS_IN_CONTEXT(300)자, 마지막(트리거) 메시지는
+      MAX_LAST_MSG_CHARS(500)자를 넘으면 말줄임 처리한다(모든 메시지 최대 500자 이내).
+    - 합친 결과가 MAX_CONTEXT_CHARS(3,500)자를 넘으면 오래된 메시지부터 잘라낸다.
+      (최신 메시지·트리거 메시지를 뒤에서부터 우선 보존)
+    """
     selected = [m for m in messages[-limit:] if isinstance(m, dict)]
-    rows = []
+    entries = []
     for i, m in enumerate(selected):
         sender = (m.get("sender") or "알 수 없음").strip()
         text = (m.get("text") or "").strip()
-        # 마지막(트리거) 메시지는 요청 내용이므로 길게 보존하고, 이전 장문은 짧게 자른다.
-        is_last = i == len(selected) - 1
-        cap = MAX_LAST_MSG_CHARS if is_last else MAX_MSG_CHARS_IN_CONTEXT
+        cap = MAX_LAST_MSG_CHARS if i == len(selected) - 1 else MAX_MSG_CHARS_IN_CONTEXT
         if len(text) > cap:
-            text = text[:cap] + " …(생략)"
-        rows.append(f"[{sender}] {text}")
-    return "\n\n".join(rows)
+            text = text[:cap].rstrip() + " …(생략)"
+        entries.append((sender, text))
+
+    kept = []
+    used = 0
+    for sender, text in reversed(entries):
+        row = f"[{sender}] {text}"
+        sep = 2 if kept else 0  # 메시지 사이 "\n\n"
+        room = MAX_CONTEXT_CHARS - used - sep
+        if len(row) <= room:
+            kept.append(row)
+            used += sep + len(row)
+            continue
+        # 남은 공간이 있으면 가장 오래된 메시지는 꼬리만 남겨 맥락을 조금 더 살린다.
+        prefix = f"[{sender}] "
+        marker = "…(앞부분 생략) "
+        tail_len = room - len(prefix) - len(marker)
+        if tail_len > 20:
+            kept.append(prefix + marker + text[-tail_len:].lstrip())
+        break
+    kept.reverse()
+    return "\n\n".join(kept)
 
 
 def build_user_prompt(messages: list, now: datetime, index_text: str = "") -> str:
@@ -221,7 +251,7 @@ def call_groq(api_key: str, system_prompt: str, user_prompt: str, attempts: int 
             {"role": "user", "content": user_prompt},
         ],
         "temperature": 0.6,
-        "max_completion_tokens": 1200,
+        "max_completion_tokens": MAX_COMPLETION_TOKENS,
     }
     # gpt-oss 계열은 추론 토큰이 출력 한도를 먹으므로 짧은 채팅 답장에는 low 로 둔다.
     payload = dict(base, reasoning_effort="low")
@@ -258,9 +288,9 @@ def call_groq(api_key: str, system_prompt: str, user_prompt: str, attempts: int 
             )
         if content:
             return content
-        # 추론만 하고 빈 답이 온 경우 한도를 늘려 재시도
+        # 추론만 하고 빈 답이 온 경우 한도를 조금 늘려 재시도(8,000 한도 안에서)
         last_err = "빈 응답"
-        payload = dict(payload, max_completion_tokens=2400)
+        payload = dict(payload, max_completion_tokens=MAX_COMPLETION_TOKENS_RETRY)
         time.sleep(2 * (i + 1))
     raise RuntimeError(f"Groq API 실패 — {last_err}")
 
@@ -376,6 +406,10 @@ def main(argv=None) -> int:
     now = datetime.now(KST).replace(microsecond=0)
     index_text = load_monetization_index()
     user_prompt = build_user_prompt(messages, now, index_text)
+    print(
+        f"[groq_reply] 요청 크기 — system {len(SYSTEM_PROMPT)}자 / user {len(user_prompt)}자 "
+        f"(컨텍스트 상한 {MAX_CONTEXT_CHARS}자, 메시지 {CONTEXT_LIMIT}개)"
+    )
     try:
         raw = call_groq(api_key, SYSTEM_PROMPT, user_prompt)
     except Exception as e:
