@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-27T20:06:41+09:00",
+  "updated_at": "2026-12-27T20:44:26+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -5040,6 +5040,16 @@
         "@뮤즈"
       ],
       "created_at": "2026-12-27T20:06:41+09:00"
+    },
+    {
+      "id": "m_my5s6d26_9teq",
+      "sender": "한울",
+      "role": "user",
+      "text": "@피클 https://www.threads.com/share/MtnDUi0oM",
+      "mentions": [
+        "@피클"
+      ],
+      "created_at": "2026-12-27T20:44:26+09:00"
     }
   ]
 }
