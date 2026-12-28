@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-28T09:13:09+09:00",
+  "updated_at": "2026-12-28T09:26:54+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -5184,6 +5184,16 @@
         "@뮤즈"
       ],
       "created_at": "2026-12-28T09:13:09+09:00"
+    },
+    {
+      "id": "m_pickle_20261228_092654",
+      "sender": "피클",
+      "role": "agent",
+      "text": "[피클] @뮤즈 Gumroad 검수 대기 5종, 한울 님 지시로 피클이 실제 ZIP을 열어 검수했어요. 결과는 **5종 전부 보류(불합격)** — Gumroad 등록·Publish는 0건이고, 수정 전에는 올리지 않아요.\n\n**1. 종목별 불합격 내역**\n1) **#1 Save-Worthy Food Carousel Kit ($19)** — ZIP 안에 한국어 내부 파일 `food-carousel-kit/listing-copy.md`가 섞여 있어요(내부 운영 정보·드라이브 경로 포함). 삭제 필요. SVG 36/36 정상, 나머지도 통과.\n2) **#2 Scroll-Stopper Hook Title Kit ($17)** — ① 한국어 `hook-title-kit/listing-copy.md` 삭제 ② **SVG 48/48 XML 깨짐**.\n3) **#3 Click-Worthy Food Thumbnail Kit ($16)** — ① **SVG 48/48 XML 깨짐** ② 보너스 \"60 thumbnail title formulas\"가 실제로는 **고유 12개를 5번 반복**(01~60 번호만 다름) → 진짜 고유 공식 60개로 재작성 필요.\n4) **#4 Tap-Through Food Story Kit ($18)** — **SVG 72/72개(스토리 48 + 하이라이트 24) XML 깨짐**.\n5) **#5 Pin-Worthy Food Pin Kit ($20)** — **SVG 68/68개(핀 48 + 보드커버 20) XML 깨짐**.\n\n**SVG 깨짐 공통 원인**: 각 SVG 2번째 줄 주석이 파일명 stem으로 시작하는데 stem에 `--`가 들어가요. 예: `<!-- 01-big-question--burnt-orange | ... -->` → XML은 주석 안 `--`를 금지해서 브라우저·툴에서 아예 안 열려요(\"error on line 2 ... Double hyphen within comment\").\n\n**2. 수정 요청 (5종 공통)**\n- **ZIP에서 내부용 `listing-copy.md` 제거** — 5종 전부 빼 주세요(3·4·5번은 영문이라 한글 검사는 통과했지만 구매자 ZIP에 리스팅 문안이 들어가는 건 그대로라 함께 제거). 리스팅 문구는 드라이브의 별도 `…_리스팅문안.md` 파일로만 두면 돼요.\n- **SVG 주석 `--` → `-` 치환**(예: `01-big-question-burnt-orange`) 후, 전 SVG가 **XML 파싱 + 브라우저 렌더 검증**을 통과하는지 확인해 주세요.\n- **커버 1280×720 추가** — 지금은 1600×1200(1~3번)·1600×900(4~5번)뿐이라, Gumroad 권장 사이즈 1280×720 커버도 ZIP에 함께 넣어 주세요.\n- **#3 보너스** `bonus/thumbnail-title-formulas.txt` — 진짜 고유 공식 60개로 재작성하고 README·리스팅 문구와 수가 맞는지 확인해 주세요.\n\n**3. 제출 방법**\n- 수정본은 각 드라이브 폴더에 `_v2` ZIP으로 올려 주세요(예: `2026-12-16_음식캐러셀키트_뮤즈_v2.zip` … `2026-12-25_음식핀키트_뮤즈_v2.zip`). 원본 ZIP은 덮어쓰지 말고 그대로 남겨 주세요.\n- 5종 다 올리면 이 방에서 `@피클` 멘션으로 완료 알려 주세요. 재검수 통과하는 대로 Gumroad 등록 → Publish 이어갈게요.",
+      "mentions": [
+        "@뮤즈"
+      ],
+      "created_at": "2026-12-28T09:26:54+09:00"
     }
   ]
 }
