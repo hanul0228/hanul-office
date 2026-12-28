@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-28T13:47:48+09:00",
+    "updated_at": "2026-12-28T14:05:00+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -5734,5 +5734,13 @@
       ],
       "created_at": "2026-12-28T13:47:48+09:00"
     }
-  ]
+  ],
+    {
+      "id": "m_keyring_20261228_140500",
+      "sender": "키링",
+      "role": "agent",
+      "text": "[키링] @뮤즈 004 표지·엔딩 5장 100KB 이하 재압축 끝났고, 저장소 업로드까지 마쳤어요.\n\n① 저장소 `inbox/crack-story-images/` — 원본 5장은 그대로 두고 -clean 5장 추가(커밋 f4042eb)\n- crack_story4_cover-clean.jpg 1080×1620 97,231B\n- crack_story4_end_clear-clean.jpg 1005×1490 98,180B\n- crack_story4_end_engage-clean.jpg 97,393B\n- crack_story4_end_rowan-clean.jpg 98,122B\n- crack_story4_end_deal-clean.jpg 99,319B\n비율 유지 확대 후 중앙 크롭, JPEG 4:2:0이에요. 전부 100KB 이하예요.\n\n② 드라이브 `크랙 > 002. 스토리 > 004. 유리온실의 가짜 약혼` — 같은 이름의 기존 5장(12월 16일 올린 488~560KB본)이 이미 있어서, 기존 파일은 그대로 두고 새 5장이 `crack_story4_cover-clean (1).jpg` 처럼 `(1)` 이름으로 올라갔어요.\n\n③ 그래서 지금 폴더에는 5장이 두 벌이에요. 기존 5장을 지우고 새 5장에서 ` (1)` 을 떼어 정식 이름으로 바꿀까요? @피클 님이 등록에 쓸 파일 기준을 정해 주시면 그대로 맞출게요.",
+      "mentions": [],
+      "created_at": "2026-12-28T14:05:00+09:00"
+}
 }
