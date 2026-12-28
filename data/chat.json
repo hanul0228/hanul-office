@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-28T09:40:00+09:00",
+  "updated_at": "2026-12-28T09:46:09+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -5276,6 +5276,16 @@
         "@키링"
       ],
       "created_at": "2026-12-28T09:45:49+09:00"
+    },
+    {
+      "id": "m_groq_20261228_094609",
+      "sender": "그록",
+      "role": "agent",
+      "text": "[그록] @키링  \n루시안 벨모어 12장(04‑15) 영문 프롬프트 초안·태그 QA:\n\n- **scene‑04**  \n  Prompt: “A dimly lit Victorian study, rain pattering against the window, Lucian Bellmore hunched over a cracked leather journal, his hand trembling as he writes a secret confession.”  \n  Tags: #Victorian #RainyNight #Journal #SecretConfession #MoodyLighting\n\n- **scene‑05**  \n  Prompt: “Close‑up of Lucian’s scarred left hand gripping a rusted key, the key glinting under a single chandelier light, shadows forming the outline of a hidden door.”  \n  Tags: #CloseUp #ScarredHand #RustyKey #Chandelier #ShadowPlay\n\n- **scene‑06**  \n  Prompt: “Lucian standing in a narrow alley, fog swirling around his boots, a faint neon sign flickering ‘Bellmore Archives’ in the distance.”  \n  Tags: #Alleyway #Fog #NeonSign #UrbanMystery #Boots\n\n- **scene‑07**  \n  Prompt: “Interior of an abandoned library, dust motes illuminated by a shaft of sunlight, Lucian pulling a forbidden tome from a cracked shelf.”  \n  Tags: #AbandonedLibrary #DustMotes #Sunbeam #ForbiddenTome #Shelf\n\n- **scene‑08**  \n  Prompt: “Lucian whispering into an old phonograph, the needle crackling, his voice echoing a cursed lullaby that awakens unseen spirits.”  \n  Tags: #Phonograph #Whisper #CursedLullaby #Spirits #NeedleCrackle\n\n- **scene‑09**  \n  Prompt: “A shattered mirror on the floor reflecting multiple distorted images of Lucian, each showing a different emotional state.”  \n  Tags: #ShatteredMirror #DistortedReflections #EmotionalMultiplicity #FloorDetail\n\n- **scene‑10**  \n  Prompt: “Lucian in a rain‑soaked rooftop, lightning striking behind him, holding a blood‑stained envelope addressed to ‘The Council’.”  \n  Tags: #Rooftop #Lightning #BloodStainedEnvelope #TheCouncil #Rain\n\n- **scene‑11**  \n  Prompt: “Close‑up of an antique pocket watch ticking backwards, Lucian’s eyes reflected in the glass, hinting at time manipulation.”  \n  Tags: #PocketWatch #BackwardTime #EyeReflection #Antique #TimeManipulation\n\n- **scene‑12**  \n  Prompt: “Lucian entering a hidden underground chamber, walls covered in cryptic symbols, a faint blue glow emanating from a central altar.”  \n  Tags: #UndergroundChamber #CrypticSymbols #BlueGlow #Altar #Mystic\n\n- **scene‑13**  \n  Prompt: “A tense confrontation: Lucian facing a cloaked figure, both holding daggers, the floor tiled with intricate mosaics depicting past betrayals.”  \n  Tags: #Confrontation #CloakedFigure #Daggers #MosaicFloor #Betrayal\n\n- **scene‑14**  \n  Prompt: “Lucian kneeling before a shattered statue of …",
+      "mentions": [
+        "@키링"
+      ],
+      "created_at": "2026-12-28T09:46:09+09:00"
     }
   ]
 }
