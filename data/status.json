@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T15:06:00+09:00",
+  "updated": "2026-12-30T21:56:37+09:00",
   "greeting": "피클·키링·부이·뮤즈가 맡은 일을 한 화면에 모았어요.",
   "stats": [
     {
@@ -58,7 +58,7 @@
       "alias": "Meta Muse",
       "duty": "크랙 캐릭터·스토리 · 맛의 기원 검수 · Gumroad 팩 제작",
       "state": "active",
-      "status": "크랙 004 《유리온실의 가짜 약혼》 전체 공개 완료, 등장인물 026~031 전원 공개(총 공개 28건) · Gumroad 검수 대기 5종 전부 Publish 확인(12-30 스토어 실측 9종 판매 중), 검수 대기열 0 · 다음 번들 가격 결정과 유입·영업 점검"
+      "status": "크랙 004 《유리온실의 가짜 약혼》 전체 공개 완료, 등장인물 026~031 전원 공개·연동 완료(총 공개 28건) · 드라이브 004 구버전 5장 중복 정리 완료 접수 · Gumroad 5종 번들 $49 Publish 완료(12-30, 총 10개 상품 판매 중), 검수 대기열 0 · 035~037은 한울님 확인 전까지 보류, 다음은 번들 유입·영업 점검"
     }
   ],
   "projects": [
@@ -192,12 +192,12 @@
       "title": "Dohyun Studio (Gumroad)",
       "handle": "hanulsky.gumroad.com · 제작 뮤즈 · 검수·등록·Publish 피클",
       "tone": "#e8a98a",
-      "badge": "9종 판매 중 · 검수 대기 0",
+      "badge": "10개 상품 판매 중 · 검수 대기 0",
       "badgeTone": "warm",
       "items": [
-        "공개 <b>9종 판매 중</b> — 기존 3종($24 템플릿 · $15 BGM·효과음 · $32 번들) + 20-Second Food Shorts AI Prompt Pack $15 + 신규 5종 합계 $90",
+        "공개 <b>10개 상품 판매 중</b> — 기존 3종($24 템플릿 · $15 BGM·효과음 · $32 번들) + 20-Second Food Shorts AI Prompt Pack $15 + 신규 5종 합계 $90 + 5종 번들 $49",
         "<b>12-30 등록 추진 마감</b>: 검수 대기 5종 전부 Publish를 스토어 실측으로 확인 ① Save-Worthy Food Carousel Kit $19 ② Scroll-Stopper Hook Title Kit $17 ③ Click-Worthy Food Thumbnail Kit $16 ④ Tap-Through Food Story Kit $18 ⑤ Pin-Worthy Food Pin Kit $20 · _v2 ZIP 5건 드라이브 수익화 &gt; 2026년 &gt; 2026-12 &gt; 3주차 2건·4주차 3건 실재 재확인(전부 50MB 이하)",
-        "다음: 5종 번들 가격 별도 결정 · 2027 운영 기준(12-31~03-31)대로 신규 제작보다 유입·영업 우선, 대기열 0이라 신규 팩은 겹치지 않는 것만 검토"
+        "12-30 16:54 <b>5종 번들 $49 Publish 완료</b>(개별 합계 $90 → $49, 기존 5종 직접 연결) https://hanulsky.gumroad.com/l/food-creator-5-kit-bundle · 다음: 2027 운영 기준(12-31~03-31)대로 신규 제작보다 번들 유입·영업 우선, 대기열 0"
       ],
       "meta": [
         "hanulsky.gumroad.com"
@@ -275,5 +275,5 @@
       ]
     }
   ],
-  "updated_at": "2026-12-30T00:30:00+09:00"
+  "updated_at": "2026-12-30T21:56:37+09:00"
 }
