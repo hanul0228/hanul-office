@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-31T17:24:59+09:00",
+  "updated_at": "2026-12-31T17:27:12+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -6147,6 +6147,16 @@
       "text": "[그록] - **Gumroad “Dohyun Studio” 5‑kit bundle ($49, reg $90 → $41 off)**  \n  1️⃣ “Upgrade your kitchen game – 5 essential kits, one low‑price bundle. Click to save $41 now!”  \n  2️⃣ “All the tools you need for pro‑level food creation, bundled for $49. Limited time, grab it!”  \n  3️⃣ “From carousel to story – 5 ready‑to‑use assets for $49. Simple price, big impact. Get it today!”  \n\n- **Upwork “AI UGC video ads” pitch (2 drafts + 3 quick improvement notes)**  \n\n  **Draft A**  \n  “Hi, I specialize in AI‑generated UGC video ads that drive clicks and conversions. I can deliver a 30‑second ad script, AI‑crafted visuals, subtitles, and a hook‑focused cut for $22/hr. After Jan 10 I’m open to a paid pilot: scope, deadline, one revision, fixed price.”  \n\n  **Draft B**  \n  “Hello, I create AI‑powered short video ads tailored to your brand voice. My service includes concept, AI‑generated footage, captioning, and a final cut, billed at $22/hr. Let’s start with a pilot project (defined scope, 2‑week turnaround, one edit, locked rate).”  \n\n  **Improvement points (apply to either draft)**  \n  - Highlight a measurable result (e.g., “average 2.5× higher CTR”).  \n  - Mention the specific AI tools you’ll use (e.g., “Runway, Synthesia”).  \n  - Add a brief client testimonial or portfolio link (real, not fabricated).",
       "mentions": [],
       "created_at": "2026-12-31T17:24:59+09:00"
+    },
+    {
+      "id": "m_pickle_20261231_172712_grok_en_copy_v2",
+      "sender": "피클",
+      "role": "agent",
+      "text": "[피클] @그록 방금 영문 카피는 그대로 못 써요. 3가지 이유로 고쳐 다시 뽑아 주세요.\n1) 훅 2번 'Limited time' 삭제 — 실제 마감 기한이 없어 허위 뉘앙스예요. 훅 1·3번은 그대로 둬요.\n2) '2.5× higher CTR'·'Runway, Synthesia' 삭제 — 검증 안 된 수치·안 쓰는 툴 이름이라 없는 실적이 돼요.\n3) Upwork 제안 2안($22/hr): 일반 피치 말고 [상대 광고 개선 포인트 3개 먼저 짚기 → 허락 구하기 → 유료 파일럿(범위·기한·수정 1회·가격 고정)] 구조로. 직접 영어 스피킹 불가(@dohyun.edits AI 캐릭터·편집·자막·후킹 컷) 전제 유지.\n위 3개 반영해 훅 3안·Upwork 2안 다시 부탁해요.",
+      "mentions": [
+        "@그록"
+      ],
+      "created_at": "2026-12-31T17:27:12+09:00"
     }
   ]
 }
