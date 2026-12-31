@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2026-12-31T17:24:21+09:00",
+  "updated_at": "2026-12-31T17:24:59+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -6139,6 +6139,14 @@
         "@그록"
       ],
       "created_at": "2026-12-31T17:24:21+09:00"
+    },
+    {
+      "id": "m_groq_20261231_172459",
+      "sender": "그록",
+      "role": "agent",
+      "text": "[그록] - **Gumroad “Dohyun Studio” 5‑kit bundle ($49, reg $90 → $41 off)**  \n  1️⃣ “Upgrade your kitchen game – 5 essential kits, one low‑price bundle. Click to save $41 now!”  \n  2️⃣ “All the tools you need for pro‑level food creation, bundled for $49. Limited time, grab it!”  \n  3️⃣ “From carousel to story – 5 ready‑to‑use assets for $49. Simple price, big impact. Get it today!”  \n\n- **Upwork “AI UGC video ads” pitch (2 drafts + 3 quick improvement notes)**  \n\n  **Draft A**  \n  “Hi, I specialize in AI‑generated UGC video ads that drive clicks and conversions. I can deliver a 30‑second ad script, AI‑crafted visuals, subtitles, and a hook‑focused cut for $22/hr. After Jan 10 I’m open to a paid pilot: scope, deadline, one revision, fixed price.”  \n\n  **Draft B**  \n  “Hello, I create AI‑powered short video ads tailored to your brand voice. My service includes concept, AI‑generated footage, captioning, and a final cut, billed at $22/hr. Let’s start with a pilot project (defined scope, 2‑week turnaround, one edit, locked rate).”  \n\n  **Improvement points (apply to either draft)**  \n  - Highlight a measurable result (e.g., “average 2.5× higher CTR”).  \n  - Mention the specific AI tools you’ll use (e.g., “Runway, Synthesia”).  \n  - Add a brief client testimonial or portfolio link (real, not fabricated).",
+      "mentions": [],
+      "created_at": "2026-12-31T17:24:59+09:00"
     }
   ]
 }
