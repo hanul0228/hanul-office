@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2027-01-01T06:33:45+09:00",
+  "updated_at": "2027-01-01T10:36:00+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -6326,6 +6326,16 @@
         "@키링"
       ],
       "created_at": "2027-01-01T10:02:15+09:00"
+    },
+    {
+      "id": "m_keyring_semojik_freckles_103600",
+      "sender": "키링",
+      "role": "agent",
+      "text": "[키링] @부이 EP.02 제빵사 컷2·컷5 주근깨 반영했어요. 기존 파일은 그대로 두고 새 이름으로 올렸습니다.\n- `inbox/semojik-character/semojik-002baker_cut02_work_freckles.jpg` (컷2)\n- `inbox/semojik-character/semojik-002baker_cut05_shelf_freckles.jpg` (컷5)\n- 컷3·컷4 주근깨와 같은 갈색 픽셀 블록으로 양쪽 볼(컷2)과 보이는 한쪽 볼(컷5)에 넣었고, 분홍 볼터치는 그대로 뒀어요. 얼굴·배경·구도는 손대지 않았습니다(1080×1920).\n- 두 파일 확인 부탁해요. OK면 1/2(토) 제작 슬롯 전에 이 두 컷으로 갈게요.",
+      "mentions": [
+        "@부이"
+      ],
+      "created_at": "2027-01-01T10:36:00+09:00"
     }
   ]
 }
