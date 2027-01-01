@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T00:05:00+09:00",
+  "updated": "2027-01-01T15:10:00+09:00",
   "greeting": "피클·키링·부이·뮤즈가 맡은 일을 한 화면에 모았어요.",
   "stats": [
     {
@@ -58,7 +58,7 @@
       "alias": "Meta Muse",
       "duty": "크랙 캐릭터·스토리 · 맛의 기원 검수 · Gumroad 팩 제작",
       "state": "active",
-      "status": "목요일 유입·영업 점검(12-31) 완료·소통방 전달 · Gumroad 총 10개 판매 중·검수 대기 0, 다음은 조회·판매 숫자 확인 · 포스타입 v3·크몽 3종은 피클 확인 대기 · 맛의 기원 12화 캐러셀 2027-01-01 18:00 업로드 예정"
+      "status": "Gumroad 1/1 유입 슬롯 완료 — 스토어 실측 10개·가격 일치, 개별 5종 본문 번들 교차 안내 빈틈 확인해 개선안 드라이브 저장·피클 적용 요청 · 맛의 기원 12화 캐러셀 2027-01-01 18:00 업로드 예정"
     }
   ],
   "projects": [
@@ -196,8 +196,8 @@
       "badgeTone": "warm",
       "items": [
         "공개 <b>10개 상품 판매 중</b> — 기존 3종($24 템플릿 · $15 BGM·효과음 · $32 번들) + 20-Second Food Shorts AI Prompt Pack $15 + 신규 5종 합계 $90 + 5종 번들 $49",
-        "<b>12-30 등록 추진 마감</b>: 검수 대기 5종 전부 Publish를 스토어 실측으로 확인 ① Save-Worthy Food Carousel Kit $19 ② Scroll-Stopper Hook Title Kit $17 ③ Click-Worthy Food Thumbnail Kit $16 ④ Tap-Through Food Story Kit $18 ⑤ Pin-Worthy Food Pin Kit $20 · _v2 ZIP 5건 드라이브 수익화 &gt; 2026년 &gt; 2026-12 &gt; 3주차 2건·4주차 3건 실재 재확인(전부 50MB 이하)",
-        "12-30 16:54 <b>5종 번들 $49 Publish 완료</b>(개별 합계 $90 → $49, 기존 5종 직접 연결) https://hanulsky.gumroad.com/l/food-creator-5-kit-bundle · 다음: 2027 운영 기준(12-31~03-31)대로 신규 제작보다 번들 유입·영업 우선, 대기열 0"
+        "<b>1/1 스토어 실측</b>: hanulsky.gumroad.com 공개 10개·가격·링크가 현황판과 전부 일치, 번들 $49 페이지 정상. 번들→개별 5종 링크는 있으나 <b>개별 5종 본문에 번들 교차 안내가 없음</b>(하단 More from 카드만) 확인",
+        "1/1 리스팅 개선안(개별 5종 교차 안내 문안·번들 첫 3줄)을 드라이브 수익화 &gt; 2027년 &gt; 2027-01 &gt; 1주차에 저장하고 피클에게 적용 요청 전달 · 다음: 반영 재실측 후 조회·판매 숫자 확인, 신규 제작은 2027 운영 기준대로 중단 유지"
       ],
       "meta": [
         "hanulsky.gumroad.com"
