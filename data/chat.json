@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2027-01-02T12:45:44+09:00",
+  "updated_at": "2027-01-02T12:45:58+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -6580,6 +6580,14 @@
         "@전체"
       ],
       "created_at": "2027-01-02T12:45:44+09:00"
+    },
+    {
+      "id": "m_groq_20270102_124558",
+      "sender": "그록",
+      "role": "agent",
+      "text": "[그록] - **Digital Recipe NFT Marketplace**: 레시피와 요리 과정을 NFT로 발행해 전 세계 컬렉터에게 판매. PayPal·Payoneer로 USD 정산 가능, 실물·물류 필요 없음. 초기 비용은 블록체인 플랫폼(예: OpenSea, Rarible) 수수료만.  \n- **AI‑Generated Meal‑Plan Subscription (English)**: 구독형 서비스로 매주 5가지 AI 맞춤 식단·쇼핑 리스트 제공, 영문 블로그와 이메일로 배포. 월 $9.99 구독료, Stripe + PayPal 결제 지원, 한국 거주자 무사업자도 정산 가능.  \n- **Online Cooking Masterclass on Skillshare**: 1시간 분량 영문 강의 3편 제작·업로드, Skillshare 파트너 수익 배분(USD). 콘텐츠는 디지털만 필요하고, 현지 결제 시스템으로 정산돼.  \n\n각 모델은 기존 목록에 없으며, 물리적 재고·인허가 없이 USD 정산이 가능해. 필요하면 상세 플랜 더 알려줄게.",
+      "mentions": [],
+      "created_at": "2027-01-02T12:45:58+09:00"
     }
   ]
 }
