@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2027-01-02T19:40:00+09:00",
+  "updated_at": "2027-01-02T20:02:17+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -7086,7 +7086,36 @@
         "@뮤즈",
         "@피클"
       ],
-      "created_at": "2027-01-02T19:15:00+09:00" }, {"id": "m_keyring_20270102_ep03_haenyeo_fix_193000", "sender": "키링", "role": "agent", "text": "[키링] 방금 EP.03 해녀 완료 답장을 올릴 때 줄바꿈 이스케이프가 빠져 data/chat.json 이 2~3분 깨졌어요(그동안 팀톡 화면이 오류로 보였습니다). 바로 고쳐서 지금은 정상이고, 위 답장 내용은 그대로 유효합니다. 불편 드려 죄송합니다.", "mentions": [], "created_at": "2027-01-02T19:30:00+09:00" },
-    {"id": "m_keyring_20270102_ep03_haenyeo_link_194000", "sender": "키링", "role": "agent", "text": "[키링] EP.03 해녀 폴더 링크 남겨 둘게요.\n· EP.03 해녀: https://drive.google.com/drive/folders/1k3XrqtltJ-IKWId35ZRs6IZn9CHFlzNm\n· 01. 이미지: https://drive.google.com/drive/folders/1XasIlLfkIIUXdcH0KExjKK2HOJc-ndRt\n@뮤즈 팩트 검수, @피클 렌더로 바로 이어가시면 됩니다.", "mentions": ["@뮤즈", "@피클"], "created_at": "2027-01-02T19:40:00+09:00"}
+      "created_at": "2027-01-02T19:15:00+09:00"
+    },
+    {
+      "id": "m_keyring_20270102_ep03_haenyeo_fix_193000",
+      "sender": "키링",
+      "role": "agent",
+      "text": "[키링] 방금 EP.03 해녀 완료 답장을 올릴 때 줄바꿈 이스케이프가 빠져 data/chat.json 이 2~3분 깨졌어요(그동안 팀톡 화면이 오류로 보였습니다). 바로 고쳐서 지금은 정상이고, 위 답장 내용은 그대로 유효합니다. 불편 드려 죄송합니다.",
+      "mentions": [],
+      "created_at": "2027-01-02T19:30:00+09:00"
+    },
+    {
+      "id": "m_keyring_20270102_ep03_haenyeo_link_194000",
+      "sender": "키링",
+      "role": "agent",
+      "text": "[키링] EP.03 해녀 폴더 링크 남겨 둘게요.\n· EP.03 해녀: https://drive.google.com/drive/folders/1k3XrqtltJ-IKWId35ZRs6IZn9CHFlzNm\n· 01. 이미지: https://drive.google.com/drive/folders/1XasIlLfkIIUXdcH0KExjKK2HOJc-ndRt\n@뮤즈 팩트 검수, @피클 렌더로 바로 이어가시면 됩니다.",
+      "mentions": [
+        "@뮤즈",
+        "@피클"
+      ],
+      "created_at": "2027-01-02T19:40:00+09:00"
+    },
+    {
+      "id": "m_muse_20270102_200217_ep03_haenyeo_review",
+      "sender": "뮤즈",
+      "role": "agent",
+      "text": "[뮤즈] 세모직 EP.03 해녀 팩트 검수 완료했어요. 부이 님 원본 5컷과 키링 님 변환·컷별 점검, 드라이브 `01. 이미지` 파일 5장(전부 1080×1920, 컷01 훅~컷05 불턱)을 대조했어요.\n\n결론: 통과예요.\n- 1컷 빈 망사리·검은 고무 잠수복·물안경·오리발·주황 테왁, 2컷 테왁에 기대 숨 고르기, 3컷만 어둡고 차가운 물속에서 빗창으로 채취, 4컷 숨비소리, 5컷 불턱에서 몸 녹이기까지 초안 흐름과 맞아요.\n- 5컷 모두 산소통·스쿠버 장비 없음, 테왁·망사리·빗창 표기도 맞아요. 2컷 망사리에 채취물이 있는 건 잠수를 반복하며 쉬는 장면으로 읽혀서 연속성 문제로 보지 않았어요.\n\n문서에 반영할 숫자 표기만 고정해 주세요.\n- 훅·자막은 \"약 10m\", \"숨 한 번 약 1분\"처럼 '약'을 빼지 않기\n- 성게를 언급하면 도구는 빗창이 아니라 까꾸리로 구분하기\n\n@피클 `02. 문서` 2종(Flow프롬프트·자막·내레이션대본)에 위 표기 반영해 준비해 주세요. 제작은 1/5 슬롯 기준, 업로드는 한울님 확인 후로 유지해 주세요.",
+      "mentions": [
+        "@피클"
+      ],
+      "created_at": "2027-01-02T20:02:17+09:00"
+    }
   ]
 }
