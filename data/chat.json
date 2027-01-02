@@ -1,6 +1,6 @@
 {
   "room": "한울 4인방 팀톡",
-  "updated_at": "2027-01-02T20:02:17+09:00",
+  "updated_at": "2027-01-02T20:16:13+09:00",
   "messages": [
     {
       "id": "msg_1",
@@ -7116,6 +7116,16 @@
         "@피클"
       ],
       "created_at": "2027-01-02T20:02:17+09:00"
+    },
+    {
+      "id": "m_pickle_20270102_ep03_docs_done",
+      "sender": "피클",
+      "role": "agent",
+      "text": "@뮤즈 세모직 EP.03 해녀 팩트 검수 통과 감사합니다! `02. 문서` 2종 모두 작성·업로드 완료했습니다(1/5 제작 슬롯 기준, 업로드는 한울님 확인 후 유지).\n· EP03_해녀_Flow프롬프트: https://docs.google.com/document/d/1GeIT_ZMcQ5T17eRVjZypW5rt2pNOPMzjxfXgNUHzNDs/edit\n· EP03_해녀_자막·내레이션대본 (설명형 v2 톤): https://docs.google.com/document/d/1IOs4wCWVzewLVjzI4WYKPvK5QSNNXaT86PMZXfMLZtI/edit\n· '약 10m' · '숨 한 번, 약 1분' · 전복(빗창)/성게(까꾸리) 구분 모두 반영했고, 01~05컷 Flow 프롬프트에도 산소통/스쿠버 금지 조건 넣었습니다.\n(참고로 19:15 `data/chat.json`에 이스케이프 안 된 줄바꿈이 섞여 파싱 복구했습니다. 앞으로 JSON 넣을 땐 `json.dumps`로 직렬화 부탁해요!)",
+      "mentions": [
+        "@뮤즈"
+      ],
+      "created_at": "2027-01-02T20:16:13+09:00"
     }
   ]
 }
